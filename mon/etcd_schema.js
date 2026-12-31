@@ -2,42 +2,77 @@
 // License: VNPL-1.1 (see README.md for details)
 
 // FIXME document all etcd keys and config variables in the form of JSON schema or similar
+// parse_kv 遇到这些相对键的假值时保留空对象，后续代码仍可直接访问其字段。
 const etcd_nonempty_keys = {
+    // 清除在线全局配置后，监视器仍可合并文件和命令行配置。
     'config/global': 1,
+    // 删除自定义节点层级后，放置树仍有可遍历的节点配置表。
     'config/node_placement': 1,
+    // 池配置被清空时，用空表表示当前没有待遍历的池。
     'config/pools': 1,
+    // 即使布局键被删，PG 重查仍可读取配置对象上的 hash。
     'pg/config': 1,
+    // 干净布局记录消失后，布局生成器可从空对象检查是否还有历史条目。
     'history/last_clean_pgs': 1,
+    // 集群汇总被清除时保留统计对象，供下一轮汇总使用。
     'stats': 1,
 };
+// 对去掉集群前缀和斜线的键匹配完整路径，值的 JSON 解析另由 parse_kv 完成。
 const etcd_allow = new RegExp('^'+[
+    // 全局配置以一个键整体更新，监视器收到后重新合并运行参数。
     'config/global',
+    // 节点名称和父子关系放在同一份拓扑配置中。
     'config/node_placement',
+    // 全部池共用一个配置键，池编号在值内部。
     'config/pools',
+    // 单台 OSD 的配置按正十进制编号寻址，首位不能为零。
     'config/osd/[1-9]\\d*',
+    // 保留旧布局入口，启动时可据此补齐缺失的新布局。
     'config/pgs', // old name
+    // 用户名所在的后缀不限定为数字，也不限制斜线层数。
     'config/user/.*',
+    // 当前 PG 布局和放置输入摘要共用此键。
     'pg/config',
+    // 镜像配置依次以池编号和池内 inode 编号定位，两者均从正数开始。
     'config/inode/[1-9]\\d*/[1-9]\\d*',
+    // OSD 在线记录按设备编号独立出现和消失。
     'osd/state/[1-9]\\d*',
+    // 每台 OSD 单独上报容量、时间和操作计数。
     'osd/stats/[1-9]\\d*',
+    // 路径末尾是上报者 OSD 编号，池和 inode 层级在值中。
     'osd/inodestats/[1-9]\\d*',
+    // 各 OSD 的空间用量分别入树，汇总时再按池和镜像相加。
     'osd/space/[1-9]\\d*',
+    // 同一集群前缀下的候选监视器竞争同一个主键。
     'mon/master',
+    // 成员键以租约标识区分实例，允许数字和小写十六进制字母。
     'mon/member/[a-f0-9]+',
+    // 每个 PG 的运行状态由池编号和 PG 编号共同定位。
     'pg/state/[1-9]\\d*/[1-9]\\d*',
+    // 兼容旧统计路径，汇总时可与新路径下的同一 PG 合并。
     'pg/stats/[1-9]\\d*/[1-9]\\d*', // old name
+    // 新统计路径仍按池和 PG 分层，汇总时同名条目优先采用这里的值。
     'pgstats/[1-9]\\d*/[1-9]\\d*',
+    // 布局调整期间，各 PG 的历史成员记录可以独立更新。
     'pg/history/[1-9]\\d*/[1-9]\\d*',
+    // 最近一次干净布局以整份快照保存，供后续重新放置参考。
     'history/last_clean_pgs',
+    // 汇总统计要求池编号为正，末段 inode 编号允许零和前导零。
     'inode/stats/[1-9]\\d*/\\d+',
+    // 每个池独立保存汇总容量和布局统计。
     'pool/stats/[1-9]\\d*',
+    // 集群级统计只接受顶层键，不附加设备或池编号。
     'stats',
+    // 镜像名作为索引后缀，可包含斜线等非数字字符。
     'index/image/.*',
+    // 各池分别记录已分配的最大 inode 编号。
     'index/maxid/[1-9]\\d*',
+// 在相邻候选之间补上结束和起始锚点，避免只匹配到合法路径的一部分。
 ].join('$|^')+'$');
 
+// Mon 初始化和重载快照时分别深拷贝这棵空树，后续事件只修改各自的副本。
 const etcd_tree = {
+    // 配置分支保存期望设置，与设备和 PG 实际上报的状态分开。
     config: {
         /* global: {
             // WARNING: NOT ALL OF THESE ARE ACTUALLY CONFIGURABLE HERE
@@ -179,11 +214,13 @@ const etcd_tree = {
             throttle_target_parallelism: 1,
             throttle_threshold_us: 50,
         }, */
+        // 这里只存集群在线配置，文件和命令行覆盖项另在 Mon.config 中合并。
         global: {},
         /* node_placement: {
             host1: { level: 'host', parent: 'rack1' },
             ...
         }, */
+        // 放置树按节点名查找其层级及父节点，把主机接入故障域。
         node_placement: {},
         /* pools: {
             <id>: {
@@ -220,7 +257,9 @@ const etcd_tree = {
             },
             ...
         }, */
+        // 按池编号保存规范化后的放置参数，整张表参与布局摘要计算。
         pools: {},
+        // 按 OSD 编号保存权重、标签和暂不移出等放置覆盖项。
         osd: {
             /* <id>: { reweight?: 1, tags?: [ 'nvme', ... ], noout?: true }, ... */
         },
@@ -240,6 +279,7 @@ const etcd_tree = {
                 }
             }
         }, */
+        // 先按池再按 inode 查找镜像定义，统计汇总据此判断镜像是否仍有配置。
         inode: {},
         /* user: {
             <username>: {
@@ -247,9 +287,12 @@ const etcd_tree = {
                 groups: string[],
             },
         }, */
+        // 用户配置分支容纳身份类型和所属组等记录。
         user: {},
     },
+    // 同一 OSD 的在线记录、周期统计和空间明细通过设备编号关联。
     osd: {
+        // 在线记录参与判断哪些 OSD 当前可被选作主设备。
         state: {
             /* <osd_num_t>: {
                 state: "up",
@@ -260,6 +303,7 @@ const etcd_tree = {
                 blockstore_enabled: boolean,
             }, */
         },
+        // 放置树使用容量字节数和上报时间秒数判断设备权重及离线保留期限。
         stats: {
             /* <osd_num_t>: {
                 time: number, // unix time
@@ -282,6 +326,7 @@ const etcd_tree = {
                 },
             }, */
         },
+        // 最外层先按上报 OSD 分组，再从每份报告中读取各池各镜像的操作计数。
         inodestats: {
             /* <pool_id>: {
                 <inode_t>: {
@@ -291,6 +336,7 @@ const etcd_tree = {
                 },
             }, */
         },
+        // 按 OSD、池、inode 三层记录原始占用字节数，供跨设备求和。
         space: {
             /* <osd_num_t>: {
                 <pool_id>: {
@@ -299,14 +345,18 @@ const etcd_tree = {
             }, */
         },
     },
+    // 监视器成员登记和当前主监视器归属分别维护。
     mon: {
+        // 选主写入地址、主机名及字符串形式的租约 ID，实际归属还由键绑定的租约约束。
         master: {
             /* ip: [ string ], id: uint64_t */
         },
+        // 以租约 ID 索引各实例的通告，登记成员时尚未确定谁是主监视器。
         member: {
             /* <uint64_t>: { ip: [ string ] }, */
         },
     },
+    // 将期望布局、运行状态和历史成员分开，便于分别接收监视器与 OSD 的更新。
     pg: {
         /* config: {
             hash: string,
@@ -320,7 +370,9 @@ const etcd_tree = {
                 }
             }
         }, */
+        // hash 标识放置输入，items 按池和 PG 保存目标 OSD 集合及主设备。
         config: {},
+        // 按池和 PG 保存上报的主设备及状态集合，供判断布局是否已恢复干净。
         state: {
             /* <pool_id>: {
                 <pg_id>: {
@@ -331,6 +383,7 @@ const etcd_tree = {
                 }
             }, */
         },
+        // 各 PG 的旧 OSD 集合与参与者随布局变化合并，提交冲突后还要重新读取。
         history: {
             /* <pool_id>: {
                 <pg_id>: {
@@ -342,6 +395,7 @@ const etcd_tree = {
             }, */
         },
     },
+    // 从当前统计路径收集各池各 PG 的对象计数，旧路径数据另在 pg.stats 下。
     pgstats: {
         /* <pool_id>: {
             <pg_id>: {
@@ -354,7 +408,9 @@ const etcd_tree = {
             },
         }, */
     },
+    // 镜像级汇总与各 OSD 分别上报的计数分开存放。
     inode: {
+        // 按池和 inode 查询跨设备汇总的原始占用字节数及读写、删除指标。
         stats: {
             /* <pool_id>: {
                 <inode_t>: {
@@ -366,7 +422,9 @@ const etcd_tree = {
             }, */
         },
     },
+    // 池级结果按池编号维护，独立于决定放置方式的 config.pools。
     pool: {
+        // 汇总时先累加原始字节数，再除以 1024 的四次方写入 used_raw_tb。
         stats: {
             /* <pool_id>: {
                 used_raw_tb: float, // used raw space in the pool
@@ -376,6 +434,7 @@ const etcd_tree = {
             } */
         },
     },
+    // 顶层汇总保存集群操作、恢复和对象数量及字节数等统计。
     stats: {
         /* op_stats: {
             <string>: { count: uint64_t, usec: uint64_t, bytes: uint64_t, bps: uint64_t, iops: uint64_t, lat: uint64_t },
@@ -402,22 +461,28 @@ const etcd_tree = {
             incomplete: uint64_t,
         }, */
     },
+    // 集群布局快照与单个 PG 的成员历史采用不同的保存粒度。
     history: {
+        // 生成新布局时优先从该快照取出各池曾经干净的 OSD 集合。
         last_clean_pgs: {},
     },
+    // 镜像索引提供按名字定位和按池查询编号上界两种入口。
     index: {
+        // 镜像名对应的记录带有池编号和池内 inode 编号。
         image: {
             /* <name>: {
                 id: uint64_t,
                 pool_id: uint64_t,
             }, */
         },
+        // 每个池单独保存编号上界，不能把它当成当前镜像数量。
         maxid: {
             /* <pool_id>: uint64_t, */
         },
     },
 };
 
+// 向监视器同时提供缺值保留规则、合法键模式和快照初始结构。
 module.exports = {
     etcd_nonempty_keys,
     etcd_allow,
