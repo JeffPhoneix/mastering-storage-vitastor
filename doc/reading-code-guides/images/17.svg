@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 285" width="1160" height="285" role="img">
+<title>卷已经创建，为什么 Pod 还看不见？</title>
+<rect width="1160" height="285" rx="20" fill="#f4f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="32" y="42" font-size="18" text-anchor="start" font-weight="700" fill="#623A87">VITASTOR   /   17     卷控制</text>
+<text x="32" y="85" font-size="29" text-anchor="start" font-weight="700" fill="#10283a">卷已经创建，为什么 Pod 还看不见？</text>
+<rect x="32" y="114" width="252" height="103" rx="12" fill="#623A87" stroke="#623A87"/>
+<text x="47" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#ffffff">01</text>
+<text x="47" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#ffffff">申请镜像</text>
+<path d="M287 166h20m-7 -6 7 6-7 6" stroke="#623A87" stroke-width="2.5" fill="none"/>
+<rect x="313" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#623A87"/>
+<text x="328" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#623A87">02</text>
+<text x="328" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">核实已有卷</text>
+<path d="M568 166h20m-7 -6 7 6-7 6" stroke="#623A87" stroke-width="2.5" fill="none"/>
+<rect x="594" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#623A87"/>
+<text x="609" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#623A87">03</text>
+<text x="609" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">节点暂存</text>
+<path d="M849 166h20m-7 -6 7 6-7 6" stroke="#623A87" stroke-width="2.5" fill="none"/>
+<rect x="875" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#623A87"/>
+<text x="890" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#623A87">04</text>
+<text x="890" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">发布到目标路径</text>
+<text x="32" y="259" font-size="17" text-anchor="start" font-weight="500" fill="#435969">阅读顺序从左到右     /     重试创建时验证容量   →   把暂存点绑定给工作负载</text>
+</g></svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 432" width="1160" height="432" role="img">
+<title>Vitastor   /   一笔写入，三条路径</title>
+<rect width="1160" height="432" rx="20" fill="#f4f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="32" y="50" font-size="28" font-weight="600" fill="#142c41">Vitastor   /   一笔写入，三条路径</text>
+<rect x="288" y="82" width="474" height="74" rx="11" fill="white" stroke="#32529a" stroke-width="2"/>
+<text x="303" y="112" font-size="21" font-weight="600" fill="#32529a">监视器与元数据服务</text>
+<text x="303" y="139" font-size="16" font-weight="600" fill="#142c41">发布布局，客户端与 OSD 分别订阅   ·   01–02</text>
+<rect x="32" y="214" width="196" height="74" rx="11" fill="white" stroke="#006b67" stroke-width="2"/>
+<text x="47" y="244" font-size="21" font-weight="600" fill="#006b67">块设备入口</text>
+<text x="47" y="271" font-size="16" font-weight="600" fill="#142c41">请求与载荷   ·   13</text>
+<rect x="288" y="214" width="202" height="74" rx="11" fill="white" stroke="#006b67" stroke-width="2"/>
+<text x="303" y="244" font-size="21" font-weight="600" fill="#006b67">集群客户端</text>
+<text x="303" y="271" font-size="16" font-weight="600" fill="#142c41">拆分与重试   ·   03</text>
+<rect x="550" y="214" width="212" height="74" rx="11" fill="white" stroke="#006b67" stroke-width="2"/>
+<text x="565" y="244" font-size="21" font-weight="600" fill="#006b67">主 OSD 与副本</text>
+<text x="565" y="271" font-size="16" font-weight="600" fill="#142c41">版本与确认   ·   05–07</text>
+<rect x="896" y="136" width="228" height="74" rx="11" fill="white" stroke="#006b67" stroke-width="2"/>
+<text x="911" y="166" font-size="21" font-weight="600" fill="#006b67">堆格式</text>
+<text x="911" y="193" font-size="16" font-weight="600" fill="#142c41">写入与同步   ·   09</text>
+<rect x="896" y="286" width="228" height="74" rx="11" fill="white" stroke="#006b67" stroke-width="2"/>
+<text x="911" y="316" font-size="21" font-weight="600" fill="#006b67">旧格式</text>
+<text x="911" y="343" font-size="16" font-weight="600" fill="#142c41">日志与回滚   ·   10</text>
+<path d="M389 156v48" fill="none" stroke="#32529a" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M382 199l7 10 7-10" fill="none" stroke="#32529a" stroke-width="3" />
+<path d="M656 156v48" fill="none" stroke="#32529a" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M649 199l7 10 7-10" fill="none" stroke="#32529a" stroke-width="3" />
+<path d="M230 250h52m-9 -7 9 7-9 7" fill="none" stroke="#006b67" stroke-width="3" />
+<path d="M492 250h52m-9 -7 9 7-9 7" fill="none" stroke="#006b67" stroke-width="3" />
+<path d="M764 250h60v-77h66m-9 -7 9 7-9 7M824 250v73h66m-9 -7 9 7-9 7" fill="none" stroke="#006b67" stroke-width="3" />
+<text x="782" y="119" font-size="16" font-weight="600" fill="#142c41">按格式二选一   ·   08</text>
+<path d="M656 290v51H130v-45m-7 10 7-10 7 10" fill="none" stroke="#9f4927" stroke-width="3" />
+<text x="202" y="328" font-size="17" font-weight="600" fill="#9f4927">分片回包后由客户端汇总，再通知入口</text>
+<text x="32" y="400" font-size="18" font-weight="600" fill="#006b67">实线   请求与数据</text>
+<text x="290" y="400" font-size="18" font-weight="600" fill="#32529a">虚线   布局通知</text>
+<text x="550" y="400" font-size="18" font-weight="600" fill="#9f4927">折返   应答与回调</text>
+<text x="896" y="400" font-size="18" font-weight="600" fill="#142c41">事件循环   ·   11</text>
+</g></svg>

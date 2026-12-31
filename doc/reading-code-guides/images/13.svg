@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 285" width="1160" height="285" role="img">
+<title>块设备前端什么时候可以提交写入？</title>
+<rect width="1160" height="285" rx="20" fill="#f4f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="32" y="42" font-size="18" text-anchor="start" font-weight="700" fill="#9F4927">VITASTOR   /   13     客户端</text>
+<text x="32" y="85" font-size="29" text-anchor="start" font-weight="700" fill="#10283a">块设备前端什么时候可以提交写入？</text>
+<rect x="32" y="114" width="252" height="103" rx="12" fill="#9F4927" stroke="#9F4927"/>
+<text x="47" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#ffffff">01</text>
+<text x="47" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#ffffff">读取请求头</text>
+<path d="M287 166h20m-7 -6 7 6-7 6" stroke="#9F4927" stroke-width="2.5" fill="none"/>
+<rect x="313" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#9F4927"/>
+<text x="328" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#9F4927">02</text>
+<text x="328" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">等待写载荷</text>
+<path d="M568 166h20m-7 -6 7 6-7 6" stroke="#9F4927" stroke-width="2.5" fill="none"/>
+<rect x="594" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#9F4927"/>
+<text x="609" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#9F4927">03</text>
+<text x="609" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">检查只读属性</text>
+<path d="M849 166h20m-7 -6 7 6-7 6" stroke="#9F4927" stroke-width="2.5" fill="none"/>
+<rect x="875" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#9F4927"/>
+<text x="890" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#9F4927">04</text>
+<text x="890" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">调用集群客户端</text>
+<text x="32" y="259" font-size="17" text-anchor="start" font-weight="500" fill="#435969">阅读顺序从左到右     /     切换接收目标   →   对照执行和拒绝两条路径</text>
+</g></svg>

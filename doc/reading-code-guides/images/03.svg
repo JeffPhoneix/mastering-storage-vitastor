@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 432" width="1160" height="432" role="img">
+<title>03   /   一笔请求跨过 128 KiB 边界</title>
+<rect width="1160" height="432" rx="20" fill="#f4f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="32" y="50" font-size="28" font-weight="600" fill="#142c41">03   /   一笔请求跨过 128 KiB 边界</text>
+<text x="32" y="99" font-size="18" font-weight="600" fill="#142c41">镜像字节位置，放大展示连续的 12 KiB</text>
+<rect x="32" y="125" width="364" height="64" rx="5" fill="#006b67"/>
+<text x="52" y="166" font-size="22" font-weight="600" fill="white">分片 A    ·    4 KiB</text>
+<rect x="398" y="125" width="730" height="64" rx="5" fill="#32529a"/>
+<text x="418" y="166" font-size="22" font-weight="600" fill="white">分片 B    ·    8 KiB</text>
+<text x="32" y="216" font-size="17" font-weight="600" fill="#142c41">124 KiB</text>
+<text x="398" y="216" font-size="17" font-weight="600" fill="#142c41">128 KiB</text>
+<text x="1032" y="216" font-size="17" font-weight="600" fill="#142c41">136 KiB</text>
+<path d="M216 193v64m-7 -10 7 10 7-10" fill="none" stroke="#006b67" stroke-width="3" />
+<path d="M764 193v64m-7 -10 7 10 7-10" fill="none" stroke="#32529a" stroke-width="3" />
+<rect x="32" y="264" width="364" height="74" rx="11" fill="white" stroke="#006b67" stroke-width="2"/>
+<text x="47" y="294" font-size="21" font-weight="600" fill="#006b67">PG 1    ·    条带起点 0</text>
+<text x="47" y="321" font-size="16" font-weight="600" fill="#142c41">取用户缓冲区 [0, 4) KiB</text>
+<rect x="398" y="264" width="730" height="74" rx="11" fill="white" stroke="#32529a" stroke-width="2"/>
+<text x="413" y="294" font-size="21" font-weight="600" fill="#32529a">PG 2    ·    条带起点 128 KiB</text>
+<text x="413" y="321" font-size="16" font-weight="600" fill="#142c41">取用户缓冲区 [4, 12) KiB，数据在传输时保持原先的先后位置</text>
+<text x="32" y="397" font-size="19" font-weight="600" fill="#9f4927">若 PG 1 已完成而 PG 2 断连，重试范围还要看是否需要重切条带。</text>
+</g></svg>

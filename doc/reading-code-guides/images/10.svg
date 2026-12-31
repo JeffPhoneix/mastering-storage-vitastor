@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 285" width="1160" height="285" role="img">
+<title>旧格式如何决定哪个版本可以读？</title>
+<rect width="1160" height="285" rx="20" fill="#f4f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="32" y="42" font-size="18" text-anchor="start" font-weight="700" fill="#32529A">VITASTOR   /   10     单机存储</text>
+<text x="32" y="85" font-size="29" text-anchor="start" font-weight="700" fill="#10283a">旧格式如何决定哪个版本可以读？</text>
+<rect x="32" y="114" width="252" height="103" rx="12" fill="#32529A" stroke="#32529A"/>
+<text x="47" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#ffffff">01</text>
+<text x="47" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#ffffff">回放日志</text>
+<path d="M287 166h20m-7 -6 7 6-7 6" stroke="#32529A" stroke-width="2.5" fill="none"/>
+<rect x="313" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#32529A"/>
+<text x="328" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#32529A">02</text>
+<text x="328" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">查脏版本</text>
+<path d="M568 166h20m-7 -6 7 6-7 6" stroke="#32529A" stroke-width="2.5" fill="none"/>
+<rect x="594" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#32529A"/>
+<text x="609" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#32529A">03</text>
+<text x="609" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">合并读区间</text>
+<path d="M849 166h20m-7 -6 7 6-7 6" stroke="#32529A" stroke-width="2.5" fill="none"/>
+<rect x="875" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#32529A"/>
+<text x="890" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#32529A">04</text>
+<text x="890" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">限制回滚</text>
+<text x="32" y="259" font-size="17" text-anchor="start" font-weight="500" fill="#435969">阅读顺序从左到右     /     筛选可用脏记录   →   回滚前区分等待和拒绝</text>
+</g></svg>
