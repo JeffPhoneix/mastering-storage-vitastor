@@ -1,8 +1,8 @@
 # Vitastor 源码导读
 
-**[交互式架构图集](vitastor-atlas.html)**　17 章 · 50 张图　｜　[下载单文件 HTML](https://github.com/JeffPhoneix/mastering-storage-vitastor/raw/refs/heads/reading-code-branch-master/doc/reading-code-guides/vitastor-atlas.html)
+**[在线查看交互式架构图集](https://jeffphoneix.github.io/mastering-storage-vitastor/)**　17 章 · 50 张图　｜　[下载离线版 HTML](https://github.com/JeffPhoneix/mastering-storage-vitastor/raw/refs/heads/reading-code-branch-master/doc/reading-code-guides/vitastor-atlas.html)
 
-在 GitHub 文件页点右上角的 **Download raw file**，用浏览器打开下载的 `vitastor-atlas.html`。可离线切换章节、对照系统图与组件详图、放大图片。跳转正文和源码需要联网。
+打开图集，切换章节即可对照系统定位图与局部详图。点击组件名查看内部层次，在「沿箭头查源码」中选择一条路径，查看触发条件和两端源码。
 
 **[先读架构与组件分层](architecture.md)**　·　[按 C++ 类型找持有关系](classes.md)　·　[按判断找源码](architecture.md#questions)
 
