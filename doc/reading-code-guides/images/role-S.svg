@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 537" width="1060" height="537" role="img"><title>Vitastor / Blockstore</title><desc>本地版本与持久化</desc><style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style><defs>
+<marker id="tip0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#006c66"/></marker>
+<marker id="tip1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#6245a5"/></marker>
+<marker id="tip2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#355673"/></marker>
+<marker id="tip3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#bd303d"/></marker>
+</defs>
+<rect x="0" y="0" width="1060" height="537" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="30" y="36" font-size="18.0" fill="#355673" font-weight="700" text-anchor="start" data-max="620">Vitastor    /    数据面 · 执行与设备</text>
+<text x="1030" y="36" font-size="17.0" fill="#006c66" font-weight="700" text-anchor="end" data-max="370">同层横排   ·   分工与状态归属</text>
+<text x="30" y="78" font-size="25.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="990">S    Blockstore     /     本地版本与持久化</text>
+<g id="S1">
+<rect x="20" y="100" width="1020" height="122" rx="10" fill="#eef4fa" stroke="#638197" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="44" y="128" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="920">S1    格式选择</text>
+<rect x="40.0" y="141" width="980.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="530.0" y="169" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="960.0">blockstore_i</text>
+<text x="530.0" y="197" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="962.0">根据 meta_format 返回一个实例，构造后仍需完成设备初始化。</text>
+</g>
+<g id="S2">
+<rect x="20" y="232" width="1020" height="122" rx="10" fill="#eef4fa" stroke="#638197" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="44" y="260" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="920">S2    并列实现</text>
+<rect x="40.0" y="273" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="283.0" y="301" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">Heap</text>
+<text x="283.0" y="329" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">检查未同步写和在途同步，两者都结束才可快速完成。</text>
+<rect x="534.0" y="273" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="777.0" y="301" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">v1</text>
+<text x="777.0" y="329" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">依据脏记录状态决定等待、同步或拒绝回滚。</text>
+</g>
+<g id="left">
+<rect x="24" y="370" width="290" height="88" rx="9" fill="white" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="169" y="421" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="269">blockstore_i::create</text>
+</g>
+<g id="right">
+<rect x="746" y="370" width="290" height="88" rx="9" fill="white" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="891" y="421" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="269">Heap 或 v1</text>
+</g>
+<g data-from="left" data-to="right">
+<line x1="314" y1="424" x2="746" y2="424" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
+<text x="530" y="416" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="412">按格式构造实例</text>
+</g>
+<text x="530" y="493" font-size="18.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="970">同一实例只进入一套实现</text>
+</svg>

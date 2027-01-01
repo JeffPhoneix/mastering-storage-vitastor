@@ -1,12 +1,18 @@
+# 13　块设备前端什么时候可以提交写入？
+
 [上一篇](12-images.md) · [目录](README.md) · [下一篇](14-kv.md)
 
-# 13　块设备前端什么时候可以提交写入？
+[交接依据](architecture.md#arrows)　/　[B 块设备前端 详图](images/role-B.svg)　/　[B1 协议接入](architecture.md#layer-b1)　｜　相关角色　[Cluster Client](architecture.md#role-c)
+
+[![Vitastor 系统定位 · 块设备前端](images/loc-13.svg)](images/loc-13.svg)
 
 从 Linux NBD 前端再看那笔 12 KiB 写入。内核传来的请求头给出长度，实际写入的数据还在后面。读、刷新和有载荷的写由此走向不同的接收状态。QEMU 和 ublk 是另外的接入方式，不会先经过 NBD。
 
-![客户端中的块设备前端什么时候可以提交写入](images/13.svg)
+[![B1 协议接入 · 当前监视配置是否禁止写入](images/13.svg)](images/13.svg)
 
-图中从「读取请求头」开始，沿箭头追到「调用集群客户端」。下面按真实分支核对交接条件。
+把请求头和写入载荷的到达分开。按名字打开的镜像在收齐数据时还要重新看监视配置，收到完整载荷也可能在本地结束。
+
+从[切换接收目标](../../src/client/nbd_proxy.cpp#L1798)进入。关键判断见[对照执行和拒绝两条路径](../../src/client/nbd_proxy.cpp#L1829)。
 
 ## 1　切换接收目标
 
@@ -81,6 +87,10 @@ read_state = CL_READ_HDR;
 
 按名称观察镜像时，写操作还要看 watch 配置的只读位。满足拒绝条件则填入 EROFS 并调用原回调，否则才交给集群客户端。两条路径最后都重新指向头部缓冲区。
 
+**换一个条件推演**　在头部到达后、最后一个数据字节到达前切换只读标志。进入数据完成分支时重新读取配置。显式指定 inode 的调用不满足同一个条件，不能直接推广。
+
+对照[切换接收目标](../../src/client/nbd_proxy.cpp#L1798)，再回到[B1 协议接入](architecture.md#layer-b1)。
+
 ## 回到调用现场
 
 客户端发来非零写请求，头部已完整，能否直接进入第 3 章的拆分流程？
@@ -93,5 +103,7 @@ read_state = CL_READ_HDR;
 - **075-NBD块设备请求**　[nbd_proxy.cpp](../../src/client/nbd_proxy.cpp#L46)
 - **076-ublk请求和队列**　[ublk_server.cpp](../../src/client/ublk_server.cpp#L71)
 - **077-Node客户端异步绑定**　[addon.cc](../../node-binding/addon.cc#L8) · [addon.h](../../node-binding/addon.h) · [client.cc](../../node-binding/client.cc#L9) · [client.h](../../node-binding/client.h#L12) · [index.js](../../node-binding/index.js#L2)
+
+**关联阅读**　[03　一次 12 KiB 写入为什么有两个结果？](03-split.md)　·　[回到 块设备前端](architecture.md#role-b)
 
 [上一篇](12-images.md) · [目录](README.md) · [下一篇](14-kv.md)

@@ -1,12 +1,18 @@
+# 15　NFS 代理何时可以释放 RPC 消息？
+
 [上一篇](14-kv.md) · [目录](README.md) · [下一篇](16-files.md)
 
-# 15　NFS 代理何时可以释放 RPC 消息？
+[交接依据](architecture.md#arrows)　/　[F NFS 代理 详图](images/role-F.svg)　/　[F1 协议分派](architecture.md#layer-f1)　｜　相关角色　[KV 库](architecture.md#role-v)
+
+[![Vitastor 系统定位 · NFS 代理](images/loc-15.svg)](images/loc-15.svg)
 
 接收缓冲区里有一条完整消息，还得确认它是发给服务端的调用，并找到能处理该程序号、版本和过程号的函数。异步处理器可能在下一次事件循环中才开始读取消息字段。
 
-![文件协议中的NFS 代理何时可以释放 RPC 消息](images/15.svg)
+[![F1 协议分派 · 处理器是否返回非零引用标志](images/15.svg)](images/15.svg)
 
-图中从「解码 RPC」开始，沿箭头追到「回复与回收」。下面按真实分支核对交接条件。
+协议分派的返回值告诉外层请求对象是否仍被持有。文件操作的结果要沿对应处理器和异步回复继续找。
+
+从[拒绝无法分派的输入](../../src/nfs/nfs_proxy.cpp#L1544)进入。关键判断见[把生命周期交给处理器](../../src/nfs/nfs_proxy.cpp#L1800)。
 
 ## 1　拒绝无法分派的输入
 
@@ -70,6 +76,10 @@ return ref;
 
 回复编码函数来自已匹配的过程表。调用处理器后，通过 referenced 留下占用标记。RPC_SUCCESS 描述的是这层 RPC 处理状态，文件写是否成功还要向下看 NFS 结果。
 
+**换一个条件推演**　让处理器提交异步写后立即返回。要判断消息还能否回收，检查 handler_fn 的返回值与 referenced 的赋值。RPC_SUCCESS 在调用前已经写入，无法说明文件写的结果。
+
+对照[拒绝无法分派的输入](../../src/nfs/nfs_proxy.cpp#L1544)，再回到[F1 协议分派](architecture.md#layer-f1)。
+
 ## 回到调用现场
 
 处理函数已经返回，是否可以立刻归还输入缓冲区？
@@ -83,5 +93,7 @@ return ref;
 - **081-RPC处理与XDR缓冲区**　[rpc_impl.h](../../src/nfs/proto/rpc_impl.h#L7) · [xdr_impl.cpp](../../src/nfs/proto/xdr_impl.cpp#L9) · [xdr_impl.h](../../src/nfs/proto/xdr_impl.h#L14) · [xdr_impl_inline.h](../../src/nfs/proto/xdr_impl_inline.h#L70)
 - **082-NFS挂载发现及容量**　[nfs_mount.cpp](../../src/nfs/nfs_mount.cpp#L12) · [nfs_portmap.cpp](../../src/nfs/nfs_portmap.cpp#L24) · [nfs_portmap.h](../../src/nfs/nfs_portmap.h#L15) · [nfs_fsstat.cpp](../../src/nfs/nfs_fsstat.cpp#L13)
 - **083-NFS块映射**　[nfs_block.cpp](../../src/nfs/nfs_block.cpp#L19) · [nfs_block.h](../../src/nfs/nfs_block.h#L11)
+
+**关联阅读**　[16　稳定写为什么会多一次同步？](16-files.md)　·　[回到 NFS 代理](architecture.md#role-f)
 
 [上一篇](14-kv.md) · [目录](README.md) · [下一篇](16-files.md)

@@ -1,10 +1,24 @@
-# Vitastor 源码走读
+# Vitastor 源码导读
+
+**[先读架构与组件分层](architecture.md)**　·　[按 C++ 类型找持有关系](classes.md)　·　[按判断找源码](architecture.md#questions)
 
 从一笔跨条带写入开始。假设数据块为 128 KiB，位图粒度为 4 KiB，使用三副本，PG 条带宽度为 128 KiB，实际 PG 数为 8。客户端关闭写回，向普通镜像的 **124 KiB** 处写入 **12 KiB**。第一段落到 PG 1，第二段落到 PG 2。先追踪两份回调，再问设备上哪份版本能够经受重启。
 
-![Vitastor 读写路径](images/00.svg)
+[![Vitastor 系统分层与交互](images/00.svg)](images/00.svg)
 
-绿色实线表示请求的交接，蓝色虚线表示布局通知，橙色折线表示应答方向。监视器通过元数据服务发布配置，客户端和 OSD 各自订阅。数据直接从客户端到 OSD，不需要绕经监视器。单机层选堆格式或旧格式中的一套。
+[沿图中箭头查发起方、接收方和生效条件](architecture.md#arrows)
+
+## 按组件查实现
+
+| 职责区域 | 按角色进入独立详图 |
+|---|---|
+| 控制面 | [I CSI](architecture.md#role-i)　·　[A vitastor-cli](architecture.md#role-a)　·　[K etcd 契约](architecture.md#role-k)　·　[M Monitor](architecture.md#role-m) |
+| 数据面 · 接入和寻址 | [F NFS 代理](architecture.md#role-f)　·　[V KV 库](architecture.md#role-v)　·　[C Cluster Client](architecture.md#role-c)　·　[B 块设备前端](architecture.md#role-b) |
+| 数据面 · 执行与设备 | [L 事件循环](architecture.md#role-l)　·　[S Blockstore](architecture.md#role-s)　·　[O OSD](architecture.md#role-o)　·　[N Messenger](architecture.md#role-n) |
+
+[![Vitastor 各组件内部分层总览](images/layers.svg)](images/layers.svg)
+
+静态走读基线为 [77c4def47d](https://github.com/JeffPhoneix/mastering-storage-vitastor/tree/77c4def47d8c2c083a71be3fe881723ab08f67bb)。源码链接指向本阅读分支，点击图片可放大。
 
 ## 三条阅读路线
 

@@ -1,12 +1,18 @@
+# 08　本地请求进入哪一套存储引擎？
+
 [上一篇](07-recovery.md) · [目录](README.md) · [下一篇](09-heap.md)
 
-# 08　本地请求进入哪一套存储引擎？
+[交接依据](architecture.md#arrows)　/　[S Blockstore 详图](images/role-S.svg)　/　[S1 格式选择](architecture.md#layer-s1)　｜　相关角色　[OSD](architecture.md#role-o)
+
+[![Vitastor 系统定位 · Blockstore](images/loc-08.svg)](images/loc-08.svg)
 
 服务端把对象请求交到本地块存储接口。先在工厂处选定格式，再沿同一实例追踪。两套实现都进入生产库，读代码时不能把堆格式的元数据初始化接到旧日志引擎的回放流程。
 
-![单机存储中的本地请求进入哪一套存储引擎](images/08.svg)
+[![S1 格式选择 · meta_format 是否等于 HEAP 常量](images/08.svg)](images/08.svg)
 
-图中从「解析格式」开始，沿箭头追到「请求出队」。下面按真实分支核对交接条件。
+同名函数在两套后端里都有实现。先用工厂选定实际类型，再读它的初始化和恢复路径，避免把旧格式的回滚条件套进堆格式。
+
+从[在工厂处固定分支](../../src/blockstore/blockstore.cpp#L10)进入。对照[区分读与写队列](../../src/blockstore/blockstore_impl.cpp#L223)。
 
 ## 1　在工厂处固定分支
 
@@ -33,6 +39,10 @@ blockstore_i* blockstore_i::create(blockstore_config_t & config, ring_loop_i *ri
 </a>
 
 只有解析出的格式等于 BLOCKSTORE_META_FORMAT_HEAP 才选择堆实现。其余值走 v1 工厂分支。后续设备打开和盘头校验仍可能失败，创建对象不代表已经能够服务。
+
+**换一个条件推演**　在两份实现中搜索相同的方法名之前，先记下工厂返回对象的命名空间。创建成功还需要后续设备校验。追查旧盘恢复应从 v1 索引开始，跳过堆格式的脏计数。
+
+对照[区分读与写队列](../../src/blockstore/blockstore_impl.cpp#L223)，再回到[S1 格式选择](architecture.md#layer-s1)。
 
 ## 2　区分读与写队列
 
@@ -77,5 +87,7 @@ else if (op->opcode == BS_OP_WRITE || op->opcode == BS_OP_WRITE_STABLE ||
 - **044-堆格式启动恢复**　[blockstore_init.cpp](../../src/blockstore/blockstore_init.cpp#L11) · [blockstore_init.h](../../src/blockstore/blockstore_init.h#L7)
 - **045-堆元数据与版本索引**　[blockstore_heap.cpp](../../src/blockstore/blockstore_heap.cpp#L36)
 - **046-堆字段和分配索引**　[blockstore_heap.h](../../src/blockstore/blockstore_heap.h#L19) · [multilist.cpp](../../src/blockstore/multilist.cpp#L13) · [multilist.h](../../src/blockstore/multilist.h#L11)
+
+**关联阅读**　[09　所有计数都清零后，还有什么要等？](09-heap.md)　·　[回到 Blockstore](architecture.md#role-s)
 
 [上一篇](07-recovery.md) · [目录](README.md) · [下一篇](09-heap.md)

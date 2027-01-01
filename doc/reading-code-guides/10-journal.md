@@ -1,12 +1,18 @@
+# 10　旧格式如何决定哪个版本可以读？
+
 [上一篇](09-heap.md) · [目录](README.md) · [下一篇](11-loop.md)
 
-# 10　旧格式如何决定哪个版本可以读？
+[交接依据](architecture.md#arrows)　/　[S Blockstore 详图](images/role-S.svg)　/　[S2 并列实现](architecture.md#layer-s2)　｜　相关角色　[OSD](architecture.md#role-o)
+
+[![Vitastor 系统定位 · Blockstore](images/loc-10.svg)](images/loc-10.svg)
 
 旧格式把已经整理的数据和日志中的更新分开管理。恢复时需要找出有效日志边界。运行时读请求既要遵守目标版本，也要识别删除记录，不能看到更老的干净副本就把它当作最新值。
 
-![单机存储中的旧格式如何决定哪个版本可以读](images/10.svg)
+[![S2 并列实现 · 哪种情况要等，哪种情况拒绝](images/10.svg)](images/10.svg)
 
-图中从「回放日志」开始，沿箭头追到「限制回滚」。下面按真实分支核对交接条件。
+回滚会逐条检查脏记录。等待写入、要求同步、遇到稳定删除记录停止扫描和拒绝回滚是四种结果。图选两种对照，正文给出另外两种。
+
+从[筛选可用脏记录](../../src/blockstore/v1/read.cpp#L659)进入。关键判断见[回滚前区分等待和拒绝](../../src/blockstore/v1/rollback.cpp#L50)。
 
 ## 1　筛选可用脏记录
 
@@ -78,6 +84,10 @@ else if (!IS_SYNCED(dirty_it->second.state))
 
 尚在写入时等待，未同步时申请同步。已经稳定的普通版本是不能越过的边界。这些返回值决定调用者要等待另一次事件、补做同步，还是把请求作为错误结束。
 
+**换一个条件推演**　把已稳定记录换成删除标记，分支会跳出当前检查。再换成未同步的普通记录，返回的是先同步的指示。三个结果分别对应无法回滚、停止扫描和需要前置动作。
+
+对照[筛选可用脏记录](../../src/blockstore/v1/read.cpp#L659)，再回到[S2 并列实现](architecture.md#layer-s2)。
+
 ## 回到调用现场
 
 遇到稳定删除时是否应当像稳定普通写一样返回 EBUSY？
@@ -94,5 +104,7 @@ else if (!IS_SYNCED(dirty_it->second.state))
 - **056-旧格式同步与稳定化**　[sync.cpp](../../src/blockstore/v1/sync.cpp#L10) · [stable.cpp](../../src/blockstore/v1/stable.cpp#L48)
 - **057-旧格式回滚**　[rollback.cpp](../../src/blockstore/v1/rollback.cpp#L10)
 - **058-旧格式刷盘**　[flush.cpp](../../src/blockstore/v1/flush.cpp#L10) · [flush.h](../../src/blockstore/v1/flush.h#L5)
+
+**关联阅读**　[08　本地请求进入哪一套存储引擎？](08-engine.md)　·　[回到 Blockstore](architecture.md#role-s)
 
 [上一篇](09-heap.md) · [目录](README.md) · [下一篇](11-loop.md)

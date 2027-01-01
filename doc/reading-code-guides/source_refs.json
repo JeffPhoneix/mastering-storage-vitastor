@@ -4,6 +4,7 @@
   },
   "csi/src/controllerserver.go": {
     "25": "2:3f650c0b2ab3a2f5801f",
+    "174": "2:5468fa65e7608b16838c",
     "323": "2:34a09836f798ca8ea4fd"
   },
   "csi/src/grpc.go": {
@@ -20,7 +21,8 @@
     "11": "2:8783d25d63f0afe0044c"
   },
   "csi/src/utils.go": {
-    "28": "2:68e1ee4af026d46f1d72"
+    "28": "2:68e1ee4af026d46f1d72",
+    "171": "2:a5114060d7c360dc3afe"
   },
   "csi/vitastor-csi.go": {
     "15": "2:2ebc2b6d83c0ab04c61f"
@@ -55,7 +57,9 @@
   "mon/mon.js": {
     "22": "2:547d1efb8d68df6da625",
     "183": "2:63758da24536eb89782a",
-    "1073": "2:fe68ea13035969ab23cd"
+    "1073": "2:fe68ea13035969ab23cd",
+    "1093": "2:0e2d86c3a63e93147a43",
+    "1095": "2:3d69ecd26de4a6241ed1"
   },
   "mon/osd_tree.js": {
     "5": "2:f9573f6024fcfc238e8a",
@@ -63,7 +67,8 @@
   },
   "mon/pg_gen.js": {
     "5": "2:346af34067e9eafaf2f6",
-    "95": "2:e060450f0364f0b8e017"
+    "95": "2:e060450f0364f0b8e017",
+    "107": "2:88195453a743d453903f"
   },
   "mon/pg_utils.js": {
     "5": "2:57e7a6d04570df9dbeb6"
@@ -124,7 +129,9 @@
   },
   "src/blockstore/blockstore_impl.cpp": {
     "11": "2:4f3fd8b8f717142283a2",
-    "223": "2:2a131d4c21c6627f783d"
+    "24": "2:42812e336beae34241cd",
+    "223": "2:2a131d4c21c6627f783d",
+    "456": "2:537045ab442ed1a64df3"
   },
   "src/blockstore/blockstore_impl.h": {
     "26": "2:69c44c484d66f9917abc"
@@ -136,7 +143,8 @@
     "7": "2:f7614e182dd0febcfe84"
   },
   "src/blockstore/blockstore_internal.h": {
-    "7": "2:e221048fb89aee0ff911"
+    "7": "2:e221048fb89aee0ff911",
+    "46": "2:304940b85e00a4da50d4"
   },
   "src/blockstore/blockstore_open.cpp": {
     "9": "2:0b8584304231dd64165a"
@@ -211,14 +219,28 @@
   "src/blockstore/v1/write.cpp": {
     "25": "2:4ee60ed1158f2ac05b6c"
   },
+  "src/client/CMakeLists.txt": {
+    "91": "2:960cd531b14d363f554d"
+  },
   "src/client/cluster_client.cpp": {
     "12": "2:794e4e779d450094db31",
+    "94": "2:38414607ae12b825069b",
+    "95": "2:6906e7897bf6136746e7",
+    "1088": "2:b1a5c83cd4dfecb0785f",
     "1836": "2:15971814bc6af82f91b1",
     "1940": "2:5264757c0fe8d343ab14",
-    "1992": "2:fc57d04695152dbead64"
+    "1992": "2:fc57d04695152dbead64",
+    "2194": "2:91ec283e8603979d9563",
+    "2197": "2:253d96279e3c9664e07e",
+    "2203": "2:1e3f30917a5916e023cb",
+    "2363": "2:b9dcff32e1ac4b4acbab"
   },
   "src/client/cluster_client.h": {
-    "11": "2:88642dd4062bb17a6193"
+    "11": "2:88642dd4062bb17a6193",
+    "36": "2:fd10aba35bb214233cff",
+    "39": "2:848e928c34823de39c5b",
+    "53": "2:6c03ff9ff073a29b4f70",
+    "57": "2:3c38b6e08a15d52728dd"
   },
   "src/client/cluster_client_icache.cpp": {
     "11": "2:c1f8a81d14f6c31b5c83"
@@ -236,7 +258,9 @@
     "10": "2:bc4a56a6b44995a1d21b"
   },
   "src/client/etcd_state_client.cpp": {
-    "14": "2:7147397230c3bde678f4"
+    "14": "2:7147397230c3bde678f4",
+    "487": "2:6c9fa6456098e737b28d",
+    "974": "2:2852c5e32324ee4563a6"
   },
   "src/client/etcd_state_client.h": {
     "15": "2:e5425893d16a505c81e1"
@@ -281,7 +305,8 @@
     "11": "2:72d270e2290fb7578be2"
   },
   "src/client/msgr_op.h": {
-    "17": "2:8892b66cc9ac7d8fd027"
+    "17": "2:8892b66cc9ac7d8fd027",
+    "248": "2:c96e2746f44da69ec0b8"
   },
   "src/client/msgr_rdma.cpp": {
     "11": "2:2c1fda5545a4ed139ca9"
@@ -294,10 +319,14 @@
   },
   "src/client/msgr_receive.cpp": {
     "14": "2:f02cffb95038eddf5132",
+    "756": "2:e373a7facba727782f34",
+    "806": "2:81f8d0ce656ad4c939a4",
+    "815": "2:5f60dcf3349a290b190a",
     "1439": "2:fef5c316ea1dfe9a6584"
   },
   "src/client/msgr_send.cpp": {
     "15": "2:1a571ff656f57f5a2091",
+    "621": "2:ecd537ce598e7c70a03d",
     "1096": "2:75fdf2ef4169bc8d7f50"
   },
   "src/client/msgr_stop.cpp": {
@@ -306,10 +335,13 @@
   "src/client/nbd_proxy.cpp": {
     "46": "2:b9adffa8c11a69f9e052",
     "1798": "2:972781795c1c0dd10b2b",
-    "1829": "2:0d004928cb508adea7bf"
+    "1829": "2:0d004928cb508adea7bf",
+    "1840": "2:aaeeeb6dd4a04e992ca5",
+    "1869": "2:dd0719cc400caaa118ec"
   },
   "src/client/object_id.h": {
-    "10": "2:4e0915650779efc131d8"
+    "10": "2:4e0915650779efc131d8",
+    "51": "2:56c2beb39ff027cfa7a1"
   },
   "src/client/osd_ops.h": {
     "10": "2:37625e9bbf7fbc15d42c"
@@ -347,7 +379,9 @@
   "src/cmd/cli_create.cpp": {
     "25": "2:c13946f87c2442dd9231",
     "300": "2:79510c21892051996c0d",
-    "317": "2:d9b0fae967cda23a4470"
+    "317": "2:d9b0fae967cda23a4470",
+    "855": "2:8493eff32471bc306aba",
+    "864": "2:4a5b068fc7ca1bcf73d4"
   },
   "src/cmd/cli_fix.cpp": {
     "11": "2:bedc103c24a527d7683c"
@@ -403,7 +437,9 @@
   "src/kv/kv_db.cpp": {
     "57": "2:97cd26b766f8deb25658",
     "1952": "2:c1ab9cdbf0bbe8969ebf",
-    "2105": "2:da2d236577179fbfcc99"
+    "2030": "2:65f181d1e3aa4ce322db",
+    "2105": "2:da2d236577179fbfcc99",
+    "3179": "2:cac415f11428e0b84258"
   },
   "src/kv/vitastor_kv.h": {
     "19": "2:a984f5660aad3e51a237"
@@ -458,7 +494,11 @@
   },
   "src/nfs/nfs_kv_write.cpp": {
     "14": "2:d35ea05c6d72a6c15d3e",
+    "175": "2:71e24e3a08f8147ecb76",
     "545": "2:3421f9c763f15c051cfa",
+    "553": "2:8bc9e73faa0853f11673",
+    "560": "2:ee3b761e67129c85050b",
+    "563": "2:9d565dcad469bb043ccb",
     "1445": "2:b6283b74453af4bb719a",
     "1595": "2:b19f2254fe9e772524fd"
   },
@@ -498,13 +538,19 @@
     "70": "2:098747dd44e3e1952614"
   },
   "src/osd/osd.cpp": {
-    "21": "2:dfc7a21c2da5bc17fd94"
+    "21": "2:dfc7a21c2da5bc17fd94",
+    "88": "2:dbd6b3e2800a4b5f1b02",
+    "852": "2:def063dd2abe5428f8c7"
   },
   "src/osd/osd.h": {
     "27": "2:1c7d1692393313a5937a"
   },
   "src/osd/osd_cluster.cpp": {
-    "18": "2:4f615878046ebac94584"
+    "18": "2:4f615878046ebac94584",
+    "75": "2:bcd61a7444ea1d61fc02",
+    "473": "2:839754fd3f564714fba2",
+    "697": "2:c59cdfd7f055940336d4",
+    "715": "2:ffe0ae673e91b1feff08"
   },
   "src/osd/osd_flush.cpp": {
     "8": "2:2a8027b4a74472aadc43",
@@ -528,7 +574,10 @@
     "401": "2:aa2d1f5bca9e2d38679c"
   },
   "src/osd/osd_primary.h": {
-    "10": "2:6314ff6240f1aadea9d5"
+    "10": "2:6314ff6240f1aadea9d5",
+    "40": "2:da07201d9b316aeb6720",
+    "47": "2:f174cd46d520c7a9618d",
+    "63": "2:13f0b5b35808c837b4fc"
   },
   "src/osd/osd_primary_chain.cpp": {
     "8": "2:e06b79ee4775b641514f",
@@ -543,6 +592,11 @@
   },
   "src/osd/osd_primary_subops.cpp": {
     "7": "2:c63aac4aa1aa4d87e8d3",
+    "104": "2:84763e43d7e5278cef1c",
+    "149": "2:46ea9fa669937353a1e1",
+    "309": "2:3e1032f60662dbb28e5a",
+    "337": "8:5ac962d0b262ab1f3e59",
+    "429": "2:a7bc8ec91f077e59f63d",
     "763": "2:fb89b68f453c93184c74"
   },
   "src/osd/osd_primary_sync.cpp": {
@@ -552,6 +606,7 @@
   "src/osd/osd_primary_write.cpp": {
     "8": "2:f55716d4d031184f0338",
     "413": "2:7f38c818ce58d6305566",
+    "424": "2:71d9ec9316928c4d0c1d",
     "433": "2:8bd9ad4cdf86eb966103",
     "444": "2:3e968be3ffb15f1a27a1",
     "651": "2:7a907319fe7ac6187314"
@@ -566,7 +621,8 @@
     "7": "2:63133fbe3052874dd731"
   },
   "src/osd/osd_secondary.cpp": {
-    "14": "2:e78cfdb8286f0ebf7e43"
+    "14": "2:e78cfdb8286f0ebf7e43",
+    "405": "2:cebfdcea371bc8db777c"
   },
   "src/util/addr_util.cpp": {
     "16": "2:5eb8bcaa4ba963a6ff43"
@@ -628,7 +684,8 @@
   "src/util/ringloop.cpp": {
     "14": "2:8bf450dce2d94395c42c",
     "169": "2:8c70dd6833717fb5cdce",
-    "196": "2:9ae20548b852f1e15700"
+    "196": "2:9ae20548b852f1e15700",
+    "239": "2:33019216e4a966fee6cc"
   },
   "src/util/ringloop.h": {
     "22": "2:b729024382735010ceb2"

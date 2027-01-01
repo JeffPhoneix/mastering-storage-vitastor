@@ -1,23 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 285" width="1160" height="285" role="img">
-<title>块设备前端什么时候可以提交写入？</title>
-<rect width="1160" height="285" rx="20" fill="#f4f7fa"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="32" y="42" font-size="18" text-anchor="start" font-weight="700" fill="#9F4927">VITASTOR   /   13     客户端</text>
-<text x="32" y="85" font-size="29" text-anchor="start" font-weight="700" fill="#10283a">块设备前端什么时候可以提交写入？</text>
-<rect x="32" y="114" width="252" height="103" rx="12" fill="#9F4927" stroke="#9F4927"/>
-<text x="47" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#ffffff">01</text>
-<text x="47" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#ffffff">读取请求头</text>
-<path d="M287 166h20m-7 -6 7 6-7 6" stroke="#9F4927" stroke-width="2.5" fill="none"/>
-<rect x="313" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#9F4927"/>
-<text x="328" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#9F4927">02</text>
-<text x="328" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">等待写载荷</text>
-<path d="M568 166h20m-7 -6 7 6-7 6" stroke="#9F4927" stroke-width="2.5" fill="none"/>
-<rect x="594" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#9F4927"/>
-<text x="609" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#9F4927">03</text>
-<text x="609" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">检查只读属性</text>
-<path d="M849 166h20m-7 -6 7 6-7 6" stroke="#9F4927" stroke-width="2.5" fill="none"/>
-<rect x="875" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#9F4927"/>
-<text x="890" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#9F4927">04</text>
-<text x="890" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">调用集群客户端</text>
-<text x="32" y="259" font-size="17" text-anchor="start" font-weight="500" fill="#435969">阅读顺序从左到右     /     切换接收目标   →   对照执行和拒绝两条路径</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 517" width="1060" height="517" role="img"><title>13　块设备前端什么时候可以提交写入？</title><desc>在头部到达后、最后一个数据字节到达前切换只读标志。进入数据完成分支时重新读取配置。显式指定 inode 的调用不满足同一个条件，不能直接推广。</desc><style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style><defs>
+<marker id="tip0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#006c66"/></marker>
+<marker id="tip1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#6245a5"/></marker>
+<marker id="tip2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#355673"/></marker>
+<marker id="tip3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#bd303d"/></marker>
+</defs>
+<rect x="0" y="0" width="1060" height="517" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="26" y="36" font-size="21.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="810">Vitastor   /   数据面 · 接入和寻址   /   B  块设备前端</text>
+<text x="1030" y="36" font-size="17.9" fill="#bd303d" font-weight="700" text-anchor="end" data-max="180">第 13 章   ·   B1</text>
+<rect x="20" y="56" width="1020" height="445" rx="12" fill="white" stroke="#355673" stroke-width="1.3" stroke-dasharray="6 5"/>
+<g id="B1">
+<rect x="37" y="73" width="986" height="48" rx="7" fill="#fff4f2" stroke="#bd303d" stroke-width="2.6" stroke-dasharray="7 4"/>
+<text x="54" y="104" font-size="18.0" fill="#bd303d" font-weight="700" text-anchor="start" data-max="190">B1    协议接入</text>
+<rect x="249.0" y="79" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="435.25" y="104" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">nbd_proxy</text>
+<rect x="629.5" y="79" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="815.75" y="104" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">只读保护</text>
+</g>
+<text x="530" y="169" font-size="21.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="940">按名字映射的 NBD 写已接收完整</text>
+<line x1="530" y1="180" x2="530" y2="212" stroke="#355673" stroke-width="2.2" marker-end="url(#tip2)" />
+<text x="545" y="202" font-size="16.0" fill="#355673" font-weight="700" text-anchor="start" data-max="427">检查 watch-&gt;cfg.readonly</text>
+<rect x="140" y="213" width="780" height="84" rx="9" fill="#fff5f2" stroke="#bd303d" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="530" y="244" font-size="17.0" fill="#bd303d" font-weight="700" text-anchor="middle" data-max="745">B1   /   nbd_proxy.cpp   L1829   ·   对照执行和拒绝两条路径</text>
+<text x="530" y="280" font-size="22.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="745">当前监视配置是否禁止写入？</text>
+<line x1="390" y1="297" x2="285" y2="375" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
+<text x="290" y="335" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="end" data-max="223">只读</text>
+<rect x="55" y="376" width="460" height="62" rx="9" fill="#e9f6f3" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="285" y="415" font-size="20.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="436">只读，回调 EROFS</text>
+<line x1="670" y1="297" x2="775" y2="375" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
+<text x="770" y="335" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="223">可写</text>
+<rect x="545" y="376" width="460" height="62" rx="9" fill="#e9f6f3" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="775" y="415" font-size="20.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="436">放行，交给集群客户端</text>
+</svg>

@@ -1,12 +1,18 @@
+# 11　为什么要在回调之前归还槽位？
+
 [上一篇](10-journal.md) · [目录](README.md) · [下一篇](12-images.md)
 
-# 11　为什么要在回调之前归还槽位？
+[交接依据](architecture.md#arrows)　/　[L 事件循环 详图](images/role-L.svg)　/　[L1 事件消费](architecture.md#layer-l1)　｜　相关角色　[Messenger](architecture.md#role-n)
+
+[![Vitastor 系统定位 · 事件循环](images/loc-11.svg)](images/loc-11.svg)
 
 网络和磁盘都会把后续工作交给事件循环。考虑一个极端情况，所有槽位都已占满，而当前回调要立刻提交下一次读。归还顺序此时决定新操作能否排入队列。
 
-![异步执行中的为什么要在回调之前归还槽位](images/11.svg)
+[![L1 事件消费 · 本条是否带 IORING_CQE_F_MORE](images/11.svg)](images/11.svg)
 
-图中从「读取完成项」开始，沿箭头追到「调用局部回调」。下面按真实分支核对交接条件。
+完成事件带回的 user_data 指向可复用槽位。先判断这是否是最后一次通知，再判断回调能否移出。回调里可能立即申请同一个槽。
+
+从[同一请求还会再次通知](../../src/util/ringloop.cpp#L169)进入。对照[把最后一次回调移到局部对象](../../src/util/ringloop.cpp#L196)。
 
 ## 1　同一请求还会再次通知
 
@@ -40,6 +46,10 @@ if (cqe->flags & IORING_CQE_F_MORE)
 </a>
 
 带 MORE 时保留原始上下文，把本次结果交给回调，再记录已经收到过前序通知。结合第 4 章观察发送引用，第一次通知不足以释放全部资源。
+
+**换一个条件推演**　假设回调会立即提交下一次 I/O。末次通知先摘走旧回调，可避免复用同一槽后覆盖它。多次通知中途仍需用原 user_data，提前归还会让后续结果找错对象。
+
+对照[把最后一次回调移到局部对象](../../src/util/ringloop.cpp#L196)，再回到[L1 事件消费](architecture.md#layer-l1)。
 
 ## 2　把最后一次回调移到局部对象
 
@@ -89,5 +99,7 @@ if (cqe->flags & IORING_CQE_F_MORE)
 - **062-网络地址与TLS接入**　[addr_util.cpp](../../src/util/addr_util.cpp#L16) · [addr_util.h](../../src/util/addr_util.h#L9) · [openssl_util.cpp](../../src/util/openssl_util.cpp#L10) · [openssl_util.h](../../src/util/openssl_util.h#L11)
 - **063-配置与数值单位**　[str_util.cpp](../../src/util/str_util.cpp#L16) · [str_util.h](../../src/util/str_util.h#L14) · [json_util.cpp](../../src/util/json_util.cpp#L8) · [json_util.h](../../src/util/json_util.h#L14)
 - **064-条带与校验支撑**　[small_vector.h](../../src/util/small_vector.h#L14) · [xor.h](../../src/util/xor.h#L9) · [crc32c.h](../../src/util/crc32c.h#L17) · [xxhash.h](../../src/util/xxhash.h#L38)
+
+**关联阅读**　[04　发送完成后，缓冲区归谁？](04-transport.md)　·　[回到 事件循环](architecture.md#role-l)
 
 [上一篇](10-journal.md) · [目录](README.md) · [下一篇](12-images.md)

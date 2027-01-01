@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 405" width="1060" height="405" role="img"><title>Vitastor / vitastor-cli</title><desc>镜像名称与编号</desc><style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style><defs>
+<marker id="tip0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#006c66"/></marker>
+<marker id="tip1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#6245a5"/></marker>
+<marker id="tip2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#355673"/></marker>
+<marker id="tip3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#bd303d"/></marker>
+</defs>
+<rect x="0" y="0" width="1060" height="405" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="30" y="36" font-size="18.0" fill="#355673" font-weight="700" text-anchor="start" data-max="620">Vitastor    /    控制面</text>
+<text x="1030" y="36" font-size="17.0" fill="#006c66" font-weight="700" text-anchor="end" data-max="370">同层横排   ·   分工与状态归属</text>
+<text x="30" y="78" font-size="25.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="990">A    vitastor-cli     /     镜像名称与编号</text>
+<g id="A1">
+<rect x="20" y="100" width="1020" height="122" rx="10" fill="#eef4fa" stroke="#638197" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="44" y="128" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="920">A1    镜像创建</text>
+<rect x="40.0" y="141" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="283.0" y="169" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">cli_create</text>
+<text x="283.0" y="197" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">读取下一编号并发起条件事务。</text>
+<rect x="534.0" y="141" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="777.0" y="169" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">失败响应</text>
+<text x="777.0" y="197" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">按返回范围区分同名冲突与父镜像变化。</text>
+</g>
+<g id="left">
+<rect x="24" y="238" width="290" height="88" rx="9" fill="white" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="169" y="289" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="269">cli_create</text>
+</g>
+<g id="right">
+<rect x="746" y="238" width="290" height="88" rx="9" fill="white" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="891" y="289" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="269">etcd</text>
+</g>
+<g data-from="left" data-to="right">
+<path d="M314 268 Q530.0 246.0 746 268" fill="none" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
+<text x="530" y="250" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="412">提交条件事务</text>
+</g>
+<g data-from="right" data-to="left">
+<path d="M746 295 Q530.0 317.0 314 295" fill="none" stroke="#6245a5" stroke-width="2.2" marker-end="url(#tip1)" />
+<text x="530" y="329" font-size="18.0" fill="#6245a5" font-weight="700" text-anchor="middle" data-max="412">返回事务结果与冲突键</text>
+</g>
+<text x="530" y="361" font-size="18.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="970">比较失败后按返回的键区分冲突</text>
+</svg>

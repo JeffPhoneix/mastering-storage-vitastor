@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 310" width="1060" height="310" role="img"><title>分片回调如何找到父请求？</title><desc>父请求的向量按值保存分片。每片用 parent 指回整笔请求，又内嵌一个独立网络操作。回调捕获分片地址，因此重切之前必须先等旧片的在途引用退出。</desc><style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style><defs>
+<marker id="tip0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#006c66"/></marker>
+<marker id="tip1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#6245a5"/></marker>
+<marker id="tip2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#355673"/></marker>
+<marker id="tip3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#bd303d"/></marker>
+</defs>
+<rect x="0" y="0" width="1060" height="310" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="30" y="34" font-size="21.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="1000">Vitastor   /   Cluster Client   /   C1    分片回调如何找到父请求？</text>
+<rect x="275" y="55" width="510" height="58" rx="9" fill="white" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="530" y="92" font-size="21.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="484">cluster_op_part_t</text>
+<rect x="222.0" y="222" width="296" height="64" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="370.0" y="263" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="272">cluster_op_t</text>
+<line x1="432.4" y1="113" x2="370.0" y2="222" stroke="#355673" stroke-width="2.2" marker-end="url(#tip2)" />
+<text x="374.2" y="174" font-size="16.0" fill="#355673" font-weight="700" text-anchor="end" data-max="209">parent</text>
+<rect x="542.0" y="222" width="296" height="64" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="690.0" y="263" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="272">osd_op_t</text>
+<line x1="627.6" y1="113" x2="690.0" y2="222" stroke="#006c66" stroke-width="2.2"/>
+<path transform="translate(627.6 113) rotate(60.209852443849975)" fill="#006c66" d="M0 0L11 -6L22 0L11 6Z"/>
+<text x="685.8" y="174" font-size="16.0" fill="#355673" font-weight="700" text-anchor="start" data-max="209">op</text>
+</svg>

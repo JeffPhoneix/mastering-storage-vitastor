@@ -1,12 +1,18 @@
+# 07　副本重连后，为什么还不能马上提供服务？
+
 [上一篇](06-write.md) · [目录](README.md) · [下一篇](08-engine.md)
 
-# 07　副本重连后，为什么还不能马上提供服务？
+[交接依据](architecture.md#arrows)　/　[O OSD 详图](images/role-O.svg)　/　[O3 恢复](architecture.md#layer-o3)　｜　相关角色　[etcd 契约](architecture.md#role-k)
+
+[![Vitastor 系统定位 · OSD](images/loc-07.svg)](images/loc-07.svg)
 
 假设 PG 2 的一个成员掉线，另一份副本可能记有更新但尚未稳定的版本。新一轮对等协商需要检查当前和历史集合、可用角色及对象版本，再决定哪些记录可以前进，哪些需要回滚。
 
-![恢复中的副本重连后，为什么还不能马上提供服务](images/07.svg)
+[![O3 恢复 · 此时 PG 是否仍在活动](images/07.svg)](images/07.svg)
 
-图中从「收集清单」开始，沿箭头追到「解除等待」。下面按真实分支核对交接条件。
+恢复批次最后一个回调负责摘除批对象。记录错误后，还要根据 PG 的当前状态决定重新协商还是继续原来的状态转换。
+
+从[拒绝证据不足的激活](../../src/osd/osd_peering.cpp#L452)进入。关键判断见[等整批刷新结果](../../src/osd/osd_flush.cpp#L175)。
 
 ## 1　拒绝证据不足的激活
 
@@ -68,6 +74,10 @@ if (fb->flush_done == fb->flush_ops)
 
 计数到齐后释放批次，错误分支依照 PG 是否活动决定重新协商或继续状态推进。清单协商解决版本取舍，巡检负责发现内容分歧。两者需要的证据不同。
 
+**换一个条件推演**　先让两项中的第一项失败，观察批对象还在。最后一项完成才清空 flush_batch。再用 PG_ACTIVE 区分 repeer_pg 和 continue_pg，不能从连接恢复直接跳到可服务。
+
+对照[拒绝证据不足的激活](../../src/osd/osd_peering.cpp#L452)，再回到[O3 恢复](architecture.md#layer-o3)。
+
 ## 回到调用现场
 
 修复批次最后一项成功，前面有一项失败，可以直接唤醒所有写吗？
@@ -80,5 +90,7 @@ if (fb->flush_done == fb->flush_ops)
 - **038-对象版本与副本分类**　[osd_peering_pg.cpp](../../src/osd/osd_peering_pg.cpp#L8) · [osd_peering_pg.h](../../src/osd/osd_peering_pg.h#L18)
 - **039-恢复队列和刷写**　[osd_flush.cpp](../../src/osd/osd_flush.cpp#L8)
 - **040-巡检与副本校验**　[osd_scrub.cpp](../../src/osd/osd_scrub.cpp#L7) · [osd_primary_describe.cpp](../../src/osd/osd_primary_describe.cpp#L8)
+
+**关联阅读**　[06　主副本何时能给写请求回包？](06-write.md)　·　[回到 OSD](architecture.md#role-o)
 
 [上一篇](06-write.md) · [目录](README.md) · [下一篇](08-engine.md)

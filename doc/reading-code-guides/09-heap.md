@@ -1,12 +1,18 @@
+# 09　所有计数都清零后，还有什么要等？
+
 [上一篇](08-engine.md) · [目录](README.md) · [下一篇](10-journal.md)
 
-# 09　所有计数都清零后，还有什么要等？
+[交接依据](architecture.md#arrows)　/　[S Blockstore 详图](images/role-S.svg)　/　[S2 并列实现](architecture.md#layer-s2)　｜　相关角色　[事件循环](architecture.md#role-l)
+
+[![Vitastor 系统定位 · Blockstore](images/loc-09.svg)](images/loc-09.svg)
 
 本地写入要管理设备队列深度、元数据和同步依赖。以稳定写为例，前一笔同步可能已经接管了这批写的刷盘责任，此时新进来的同步请求看到的是一组已经清零的待处理计数。
 
-![单机存储中的所有计数都清零后，还有什么要等](images/09.svg)
+[![S2 并列实现 · fsyncs_inflight 是否归零](images/09.svg)](images/09.svg)
 
-图中从「写入准入」开始，沿箭头追到「通知调用者」。下面按真实分支核对交接条件。
+没有新脏写只说明当前没有待发工作。上一批可能已取走全部脏写并提交同步，设备却还没报告完成。这里的返回值是内部调度信号。
+
+从[识别新请求和恢复执行](../../src/blockstore/blockstore_write.cpp#L165)进入。关键判断见[区分脏计数与在途同步](../../src/blockstore/blockstore_sync.cpp#L176)。
 
 ## 1　识别新请求和恢复执行
 
@@ -66,6 +72,10 @@ if (!has_unsynced())
 
 没有待同步数据时再检查 fsyncs_inflight。前一次同步可能已经把计数转移走，却尚未完成。等待者依赖完成回调重新唤醒循环，只有两个条件都满足才走立即结束分支。
 
+**换一个条件推演**　让前一个同步批次接走所有脏写，但保留一次设备同步在途。此时新请求看不到未同步数据，仍然不能立即完成。比较最后一条完成事件到来前后的返回值。
+
+对照[识别新请求和恢复执行](../../src/blockstore/blockstore_write.cpp#L165)，再回到[S2 并列实现](architecture.md#layer-s2)。
+
 ## 回到调用现场
 
 没有新增脏写，但上一笔 fsync 仍在设备上执行，此时能回成功吗？
@@ -78,5 +88,7 @@ if (!has_unsynced())
 - **048-堆格式写入与覆盖**　[blockstore_write.cpp](../../src/blockstore/blockstore_write.cpp#L9)
 - **049-堆格式同步和稳定版本**　[blockstore_stable.cpp](../../src/blockstore/blockstore_stable.cpp#L9) · [blockstore_sync.cpp](../../src/blockstore/blockstore_sync.cpp#L8)
 - **050-堆格式刷盘与回收**　[blockstore_flush.cpp](../../src/blockstore/blockstore_flush.cpp#L14) · [blockstore_flush.h](../../src/blockstore/blockstore_flush.h#L5)
+
+**关联阅读**　[11　为什么要在回调之前归还槽位？](11-loop.md)　·　[回到 Blockstore](architecture.md#role-s)
 
 [上一篇](08-engine.md) · [目录](README.md) · [下一篇](10-journal.md)

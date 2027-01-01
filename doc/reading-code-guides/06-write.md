@@ -1,12 +1,18 @@
+# 06　主副本何时能给写请求回包？
+
 [上一篇](05-read.md) · [目录](README.md) · [下一篇](07-recovery.md)
 
-# 06　主副本何时能给写请求回包？
+[交接依据](architecture.md#arrows)　/　[O OSD 详图](images/role-O.svg)　/　[O1 主请求](architecture.md#layer-o1)　｜　相关角色　[Blockstore](architecture.md#role-s)　·　[Cluster Client](architecture.md#role-c)
+
+[![Vitastor 系统定位 · OSD](images/loc-06.svg)](images/loc-06.svg)
 
 以 4 KiB 那段为例。同一对象上的并发写需要确定先后关系，主副本检查对象写队列，再计算要读的旧区间、选择写版本、提交本地与远端子操作。纠删码路径还要为部分覆盖准备旧数据和校验分片。
 
-![主副本中的主副本何时能给写请求回包](images/06.svg)
+[![O1 主请求 · 收齐后 PG 还是 ACTIVE 吗](images/06.svg)](images/06.svg)
 
-图中从「对象队列」开始，沿箭头追到「收齐再决策」。下面按真实分支核对交接条件。
+把成功数和失败数相加只说明回调收齐。恢复写状态机后，先看 PG 是否仍然活动，再检查部分成功需要怎样处理。
+
+从[发送前确认 PG 仍可用](../../src/osd/osd_primary_write.cpp#L413)进入。关键判断见[回调之后再次确认拓扑](../../src/osd/osd_primary_write.cpp#L433)。
 
 ## 1　发送前确认 PG 仍可用
 
@@ -94,6 +100,10 @@ resume_5:
 </a>
 
 发出时成立的条件可能在网络往返期间失效。再次检查能防止旧主用过期布局完成写操作。即便数据已经送达，是否还需同步和稳定版本，也取决于立即提交模式与实际写入范围。
+
+**换一个条件推演**　把最后一份成功改成错误。done 加 errors 依然能达到 3，所以父状态机仍会恢复。若此时 PG 已失活，会先按 EPIPE 清理，不能从计数相等推出成功写入。
+
+对照[从子操作返回父操作](../../src/osd/osd_primary_subops.cpp#L763)，再回到[O1 主请求](architecture.md#layer-o1)。
 
 ## 4　部分成功怎样收尾
 
@@ -248,6 +258,40 @@ resume_5:
 
 显式同步进入 continue_primary_sync。先前的同步仍在执行时，新请求会排队。轮到它时，先检查客户连接及其涉及的 PG，再取出这一批脏状态。非 IMMEDIATE_ALL 模式先投递 SYNC，出错直接转到 resume_6。存在待稳定版本才进入下一阶段。收到同步失败时还要恢复相应的脏集合，供后续处理。对照[第 9 章](09-heap.md)看单机同步的完成信号，再从[第 16 章](16-files.md)追到文件接口如何消费这个结果。
 
+## 最后一批子操作的数组会留到发送完成吗？
+
+**[回包前清理主请求状态 · osd_primary_subops.cpp L104–124](../../src/osd/osd_primary_subops.cpp#L104)**
+
+<a href="../../src/osd/osd_primary_subops.cpp#L104">
+
+```cpp
+if (cur_op->op_data)
+{
+    // 单 PG 请求持有的在途引用由这里归还，跨 PG 同步另行逐个归还。
+    if (cur_op->op_data->pg)
+    {
+        auto & pg = *cur_op->op_data->pg;
+        // Before rm_inflight(): it may reset the PG and free its state_dict
+        // 放下对象状态引用并清空指针，避免 PG 重置后再访问旧状态字典。
+        deref_object_state(pg, &cur_op->op_data->object_state, true);
+        // 减少 PG 在途数，最后一笔请求退出可能立即推进停用或重新配对。
+        rm_inflight(pg);
+    }
+    // The machine may leave the finished subop array behind - it's the last
+    // chance, the op_data blob goes away right here
+    // 回收最后一批已完成的子操作，后面已没有下一轮投递来替它清理。
+    free_op_subops(cur_op->op_data);
+    // 释放主状态机的私有内存，回复数据仍由请求对象持有。
+    free(cur_op->op_data);
+    // 标明执行上下文已销毁，满足请求析构时对 op_data 的检查。
+    cur_op->op_data = NULL;
+}
+```
+
+</a>
+
+先放下对象状态引用，再减少 PG 在途计数。因为最后一次扣减可能重置 PG，这个顺序保护了状态字典。子请求数组和私有上下文随后释放，回复头使用的外层请求还在。
+
 ## 回到调用现场
 
 两个子操作成功，一个失败，父状态机是否可以恢复？恢复是否意味着成功？
@@ -262,5 +306,7 @@ resume_5:
 - **034-纠删码读改写**　[osd_rmw.cpp](../../src/osd/osd_rmw.cpp#L24) · [osd_rmw.h](../../src/osd/osd_rmw.h#L11)
 - **035-主副本同步与稳定化**　[osd_primary_sync.cpp](../../src/osd/osd_primary_sync.cpp#L8)
 - **036-对象删除和空间回收**　[osd_primary_delete.cpp](../../src/osd/osd_primary_delete.cpp#L15)
+
+**关联阅读**　[08　本地请求进入哪一套存储引擎？](08-engine.md)　·　[回到 OSD](architecture.md#role-o)
 
 [上一篇](05-read.md) · [目录](README.md) · [下一篇](07-recovery.md)

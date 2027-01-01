@@ -1,23 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 285" width="1160" height="285" role="img">
-<title>主副本何时能给写请求回包？</title>
-<rect width="1160" height="285" rx="20" fill="#f4f7fa"/>
-<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
-<text x="32" y="42" font-size="18" text-anchor="start" font-weight="700" fill="#32529A">VITASTOR   /   06     主副本</text>
-<text x="32" y="85" font-size="29" text-anchor="start" font-weight="700" fill="#10283a">主副本何时能给写请求回包？</text>
-<rect x="32" y="114" width="252" height="103" rx="12" fill="#32529A" stroke="#32529A"/>
-<text x="47" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#ffffff">01</text>
-<text x="47" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#ffffff">对象队列</text>
-<path d="M287 166h20m-7 -6 7 6-7 6" stroke="#32529A" stroke-width="2.5" fill="none"/>
-<rect x="313" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#32529A"/>
-<text x="328" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#32529A">02</text>
-<text x="328" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">分配版本</text>
-<path d="M568 166h20m-7 -6 7 6-7 6" stroke="#32529A" stroke-width="2.5" fill="none"/>
-<rect x="594" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#32529A"/>
-<text x="609" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#32529A">03</text>
-<text x="609" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">提交子操作</text>
-<path d="M849 166h20m-7 -6 7 6-7 6" stroke="#32529A" stroke-width="2.5" fill="none"/>
-<rect x="875" y="114" width="252" height="103" rx="12" fill="#ffffff" stroke="#32529A"/>
-<text x="890" y="146" font-size="16" text-anchor="start" font-weight="700" fill="#32529A">04</text>
-<text x="890" y="189" font-size="21" text-anchor="start" font-weight="700" fill="#142c41">收齐再决策</text>
-<text x="32" y="259" font-size="17" text-anchor="start" font-weight="500" fill="#435969">阅读顺序从左到右     /     发送前确认 PG 仍可用   →   从子操作返回父操作   →   回调之后再次确认拓扑</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 631" width="1060" height="631" role="img"><title>06　主副本何时能给写请求回包？</title><desc>把最后一份成功改成错误。done 加 errors 依然能达到 3，所以父状态机仍会恢复。若此时 PG 已失活，会先按 EPIPE 清理，不能从计数相等推出成功写入。</desc><style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style><defs>
+<marker id="tip0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#006c66"/></marker>
+<marker id="tip1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#6245a5"/></marker>
+<marker id="tip2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#355673"/></marker>
+<marker id="tip3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#bd303d"/></marker>
+</defs>
+<rect x="0" y="0" width="1060" height="631" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="26" y="36" font-size="21.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="810">Vitastor   /   数据面 · 执行与设备   /   O  OSD</text>
+<text x="1030" y="36" font-size="17.9" fill="#bd303d" font-weight="700" text-anchor="end" data-max="180">第 06 章   ·   O1</text>
+<rect x="20" y="56" width="1020" height="559" rx="12" fill="white" stroke="#355673" stroke-width="1.3" stroke-dasharray="6 5"/>
+<g id="O1">
+<rect x="37" y="73" width="986" height="48" rx="7" fill="#fff4f2" stroke="#bd303d" stroke-width="2.6" stroke-dasharray="7 4"/>
+<text x="54" y="104" font-size="18.0" fill="#bd303d" font-weight="700" text-anchor="start" data-max="190">O1    主请求</text>
+<rect x="249.0" y="79" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="435.25" y="104" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">链式读取</text>
+<rect x="629.5" y="79" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="815.75" y="104" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">主写入</text>
+</g>
+<g id="O2">
+<rect x="37" y="130" width="986" height="48" rx="7" fill="#f1f6fb" stroke="#638197" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="54" y="161" font-size="18.0" fill="#355673" font-weight="700" text-anchor="start" data-max="190">O2    副本执行</text>
+<rect x="249.0" y="136" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="435.25" y="161" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">primary_subops</text>
+<rect x="629.5" y="136" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="815.75" y="161" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">secondary</text>
+</g>
+<g id="O3">
+<rect x="37" y="187" width="986" height="48" rx="7" fill="#f1f6fb" stroke="#638197" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="54" y="218" font-size="18.0" fill="#355673" font-weight="700" text-anchor="start" data-max="190">O3    恢复</text>
+<rect x="249.0" y="193" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="435.25" y="218" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">peering</text>
+<rect x="629.5" y="193" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="815.75" y="218" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">flush</text>
+</g>
+<text x="530" y="283" font-size="21.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="940">三个子操作已有两份成功和一份错误</text>
+<line x1="530" y1="294" x2="530" y2="326" stroke="#355673" stroke-width="2.2" marker-end="url(#tip2)" />
+<text x="545" y="316" font-size="16.0" fill="#355673" font-weight="700" text-anchor="start" data-max="427">检查 pg.state &amp; PG_ACTIVE</text>
+<rect x="140" y="327" width="780" height="84" rx="9" fill="#fff5f2" stroke="#bd303d" stroke-width="2.4" stroke-dasharray="none"/>
+<text x="530" y="358" font-size="17.0" fill="#bd303d" font-weight="700" text-anchor="middle" data-max="745">O1   /   osd_primary_write.cpp   L433   ·   回调之后再次确认拓扑</text>
+<text x="530" y="394" font-size="22.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="745">收齐后 PG 还是 ACTIVE 吗？</text>
+<line x1="390" y1="411" x2="285" y2="489" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
+<text x="290" y="449" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="end" data-max="223">PG 失活</text>
+<rect x="55" y="490" width="460" height="62" rx="9" fill="#e9f6f3" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="285" y="529" font-size="20.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="436">失活，撤销覆盖并取消队列</text>
+<line x1="670" y1="411" x2="775" y2="489" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
+<text x="770" y="449" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="223">PG 活动</text>
+<rect x="545" y="490" width="460" height="62" rx="9" fill="#e9f6f3" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="775" y="529" font-size="20.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="436">仍活动，继续检查部分成功</text>
+</svg>

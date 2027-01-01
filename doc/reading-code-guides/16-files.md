@@ -1,12 +1,18 @@
+# 16　稳定写为什么会多一次同步？
+
 [上一篇](15-rpc.md) · [目录](README.md) · [下一篇](17-csi.md)
 
-# 16　稳定写为什么会多一次同步？
+[交接依据](architecture.md#arrows)　/　[F NFS 代理 详图](images/role-F.svg)　/　[F2 文件操作](architecture.md#layer-f2)　｜　相关角色　[Cluster Client](architecture.md#role-c)
+
+[![Vitastor 系统定位 · NFS 代理](images/loc-16.svg)](images/loc-16.svg)
 
 先看数据实际存在哪里。小文件可能寄存在共享 inode 的一个区间中，独占文件则直接按自身 inode 和偏移写入。它们对上层暴露同一个文件接口，却需要不同的地址换算。
 
-![文件协议中的稳定写为什么会多一次同步](images/16.svg)
+[![F2 文件操作 · 写成功且要求稳定，又未即时提交吗](images/16.svg)](images/16.svg)
 
-图中从「选定文件布局」开始，沿箭头追到「继续文件回调」。下面按真实分支核对交接条件。
+先锁定共享文件的原地写。只有写成功、调用者要求稳定、且本次没有即时提交，才会发出额外同步。同步回调随后恢复原状态机。
+
+从[在共享区间内定位](../../src/nfs/nfs_kv_write.cpp#L1445)进入。对照[追到集群同步回调](../../src/nfs/nfs_kv_write.cpp#L545)。
 
 ## 1　在共享区间内定位
 
@@ -36,6 +42,10 @@ resume_7:
 </a>
 
 实际偏移由共享区间起点、共享文件头长度和文件内偏移相加得到。等待状态 7 恢复后先检查写结果。若要同步，把下一状态设置为 8 并返回，等回调恢复。
+
+**换一个条件推演**　把共享区间改成独占文件，比较回调恢复点 8 和 14。两者都可要求一次同步，但后续分别面对共享属性和文件长度。数据写失败时跳过同步也不能发布成功。
+
+对照[追到集群同步回调](../../src/nfs/nfs_kv_write.cpp#L545)，再回到[F2 文件操作](architecture.md#layer-f2)。
 
 ## 2　对比独占文件
 
@@ -118,5 +128,7 @@ static void nfs_do_fsync(nfs_kv_write_state *st, int state)
 - **086-NFS链接重命名和移除**　[nfs_kv_link.cpp](../../src/nfs/nfs_kv_link.cpp#L12) · [nfs_kv_rename.cpp](../../src/nfs/nfs_kv_rename.cpp#L13) · [nfs_kv_remove.cpp](../../src/nfs/nfs_kv_remove.cpp#L13)
 - **087-NFS文件写入**　[nfs_kv_write.cpp](../../src/nfs/nfs_kv_write.cpp#L14)
 - **088-NFS文件读取和整理**　[nfs_kv_read.cpp](../../src/nfs/nfs_kv_read.cpp#L12) · [nfs_kv_defrag.cpp](../../src/nfs/nfs_kv_defrag.cpp#L15)
+
+**关联阅读**　[06　主副本何时能给写请求回包？](06-write.md)　·　[回到 NFS 代理](architecture.md#role-f)
 
 [上一篇](15-rpc.md) · [目录](README.md) · [下一篇](17-csi.md)

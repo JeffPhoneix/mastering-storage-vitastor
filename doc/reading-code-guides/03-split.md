@@ -1,12 +1,18 @@
+# 03　一次 12 KiB 写入为什么有两个结果？
+
 [上一篇](02-placement.md) · [目录](README.md) · [下一篇](04-transport.md)
 
-# 03　一次 12 KiB 写入为什么有两个结果？
+[交接依据](architecture.md#arrows)　/　[C Cluster Client 详图](images/role-C.svg)　/　[C1 分片执行](architecture.md#layer-c1)　｜　相关角色　[OSD](architecture.md#role-o)
+
+[![Vitastor 系统定位 · Cluster Client](images/loc-03.svg)](images/loc-03.svg)
 
 假设普通三副本池已有 8 个 PG，数据块和 PG 条带均为 128 KiB，位图粒度为 4 KiB。关闭客户端写回，使用普通写，偏移 124 KiB，长度 12 KiB。区间是左闭右开的 [124,136)。
 
-![客户端中的一次 12 KiB 写入为什么有两个结果](images/03.svg)
+[![C1 分片执行 · 是否要求按新布局重新切片](images/03.svg)](images/03.svg)
 
-上排是镜像里的绝对位置，下排换成用户缓冲区内的相对位置。按每个分片的左边界计算条带编号，再查 PG 的当前主副本。两段各有回调，返回的先后顺序没有保证。
+两段写不一定一起重试。沿父操作回收分片的路径，先确认没有仍在使用旧数组的请求，再检查是否重切。旧片已完成的标志只在布局仍适用时有意义。
+
+从[计算首尾条带](../../src/client/cluster_client.cpp#L1940)进入。关键判断见[决定哪些分片需要重试](../../src/client/cluster_client.cpp#L1836)。按每个分片的左边界计算条带编号，再查 PG 的当前主副本。两段各有回调，返回的先后顺序没有保证。
 
 ## 1　计算首尾条带
 
@@ -111,6 +117,37 @@ else
 
 沿可恢复错误分支回看。布局没变时保留已完成片，只给其他片标记重试。需要重切时清掉分片和完成计数，再从原始请求重建。若第一段已完成而第二段断连，单靠整体失败不能推断第一段已回滚。
 
+[提交单片](../../src/client/cluster_client.cpp#L2203)时，默认回调捕获的是分片地址。回复到达后，处理器用 [part->parent](../../src/client/cluster_client.cpp#L2363) 找回父请求。若旧数组仍有在途引用，这些地址就不能提前失效。
+
+**换一个条件推演**　固定区间 [124,136) KiB。仅断连时应先找 PART_DONE。若同时改变 PG 映射并置位 needs_reslice，就连已成功部分的旧分片描述也会被丢弃。丢弃描述不撤销设备写入。
+
+对照[求交集并定位 PG](../../src/client/cluster_client.cpp#L1992)，再回到[C1 分片执行](architecture.md#layer-c1)。
+
+## 切片已经保存了偏移，消息返回时怎么找回同一片？
+
+**[回调怎样拿回分片 · cluster_client.cpp L2194–2205](../../src/client/cluster_client.cpp#L2194)**
+
+<a href="../../src/client/cluster_client.cpp#L2194">
+
+```cpp
+    .callback = cb ? cb : [this, part](osd_op_t *op_part)
+    {
+        // 应答或取消均通过分片指针回到父请求。
+        handle_op_part(part);
+    },
+};
+// 将切分时建立的用户缓冲视图附到本次网络操作。
+part->op.iov = part->iov;
+// 交给消息层排队，连接已失效时这里也可能当场触发取消回调。
+msgr->outbox_push(&part->op);
+// 此状态只表示已交给消息层，分片成败仍由应答决定。
+return TRY_SEND_OK;
+```
+
+</a>
+
+普通回调捕获 part，沿 handle_op_part 回到父操作。显式传入 cb 时采用调用者提供的回调。TRY_SEND_OK 只回答这次投递，不能填进父请求的完成计数。
+
 ## 回到调用现场
 
 把长度改成 4 KiB，是否还要访问 PG 2？
@@ -124,5 +161,7 @@ else
 - **014-回写缓存与刷新屏障**　[cluster_client_wb.cpp](../../src/client/cluster_client_wb.cpp#L10)
 - **015-对象枚举和属性缓存**　[cluster_client_list.cpp](../../src/client/cluster_client_list.cpp#L10) · [cluster_client_icache.cpp](../../src/client/cluster_client_icache.cpp#L11)
 - **016-C接口与回调归属**　[vitastor_c.cpp](../../src/client/vitastor_c.cpp#L17) · [vitastor_c.h](../../src/client/vitastor_c.h#L32)
+
+**关联阅读**　[06　主副本何时能给写请求回包？](06-write.md)　·　[回到 Cluster Client](architecture.md#role-c)
 
 [上一篇](02-placement.md) · [目录](README.md) · [下一篇](04-transport.md)

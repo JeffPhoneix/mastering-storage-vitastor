@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 669" width="1060" height="669" role="img"><title>Vitastor / OSD</title><desc>对象版本与副本</desc><style>text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif}</style><defs>
+<marker id="tip0" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#006c66"/></marker>
+<marker id="tip1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#6245a5"/></marker>
+<marker id="tip2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#355673"/></marker>
+<marker id="tip3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#bd303d"/></marker>
+</defs>
+<rect x="0" y="0" width="1060" height="669" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="30" y="36" font-size="18.0" fill="#355673" font-weight="700" text-anchor="start" data-max="620">Vitastor    /    数据面 · 执行与设备</text>
+<text x="1030" y="36" font-size="17.0" fill="#006c66" font-weight="700" text-anchor="end" data-max="370">同层横排   ·   分工与状态归属</text>
+<text x="30" y="78" font-size="25.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="990">O    OSD     /     对象版本与副本</text>
+<g id="O1">
+<rect x="20" y="100" width="1020" height="122" rx="10" fill="#eef4fa" stroke="#638197" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="44" y="128" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="920">O1    主请求</text>
+<rect x="40.0" y="141" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="283.0" y="169" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">链式读取</text>
+<text x="283.0" y="197" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">先合并位图，确定还要从哪些父层取数据。</text>
+<rect x="534.0" y="141" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="777.0" y="169" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">主写入</text>
+<text x="777.0" y="197" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">在发送前复查 PG 和目标版本。</text>
+</g>
+<g id="O2">
+<rect x="20" y="232" width="1020" height="122" rx="10" fill="#eef4fa" stroke="#638197" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="44" y="260" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="920">O2    副本执行</text>
+<rect x="40.0" y="273" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="283.0" y="301" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">primary_subops</text>
+<text x="283.0" y="329" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">收齐成功和错误后恢复父操作。</text>
+<rect x="534.0" y="273" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="777.0" y="301" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">secondary</text>
+<text x="777.0" y="329" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">从端把请求提交给本机块存储。</text>
+</g>
+<g id="O3">
+<rect x="20" y="364" width="1020" height="122" rx="10" fill="#eef4fa" stroke="#638197" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="44" y="392" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="920">O3    恢复</text>
+<rect x="40.0" y="405" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="283.0" y="433" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">peering</text>
+<text x="283.0" y="461" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">证据不足时保留不完整状态。</text>
+<rect x="534.0" y="405" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="777.0" y="433" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">flush</text>
+<text x="777.0" y="461" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">批次回收后根据错误和 PG 状态决定下一步。</text>
+</g>
+<g id="left">
+<rect x="24" y="502" width="290" height="88" rx="9" fill="white" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="169" y="553" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="269">主写入</text>
+</g>
+<g id="right">
+<rect x="746" y="502" width="290" height="88" rx="9" fill="white" stroke="#006c66" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="891" y="553" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="269">primary_subops</text>
+</g>
+<g data-from="left" data-to="right">
+<path d="M314 532 Q530.0 510.0 746 532" fill="none" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
+<text x="530" y="514" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="412">提交带版本的子操作</text>
+</g>
+<g data-from="right" data-to="left">
+<path d="M746 559 Q530.0 581.0 314 559" fill="none" stroke="#6245a5" stroke-width="2.2" marker-end="url(#tip1)" />
+<text x="530" y="593" font-size="18.0" fill="#6245a5" font-weight="700" text-anchor="middle" data-max="412">收齐后恢复主请求</text>
+</g>
+<text x="530" y="625" font-size="18.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="970">结果收齐再检查拓扑和错误</text>
+</svg>

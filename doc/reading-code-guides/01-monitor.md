@@ -1,12 +1,18 @@
+# 01　谁有权改写集群布局？
+
 [上一篇](README.md) · [目录](README.md) · [下一篇](02-placement.md)
 
-# 01　谁有权改写集群布局？
+[交接依据](architecture.md#arrows)　/　[M Monitor 详图](images/role-M.svg)　/　[M2 配置发布](architecture.md#layer-m2)　｜　相关角色　[etcd 契约](architecture.md#role-k)
+
+[![Vitastor 系统定位 · Monitor](images/loc-01.svg)](images/loc-01.svg)
 
 客户端准备发出写请求前，必须知道该找哪个主副本。先看这个答案从哪里来。监视器从元数据服务读出上一版布局，订阅变更，再决定是否需要重排。
 
-![控制面中的谁有权改写集群布局](images/01.svg)
+[![M2 配置发布 · 主租约和配置修订号都满足吗](images/01.svg)](images/01.svg)
 
-图中从「接管监视器」开始，沿箭头追到「比较并提交」。下面按真实分支核对交接条件。
+同一笔事务同时检查谁仍是主、布局是否已被改写，以及调用者附加的条件。提交成功后，各客户端还要等自己的配置视图前进。
+
+从[接管时检查池状态](../../mon/mon.js#L183)进入。关键判断见[用租约和修订号约束发布](../../mon/mon.js#L1073)。
 
 ## 1　接管时检查池状态
 
@@ -76,6 +82,10 @@ async save_pg_config(new_pg_config, etcd_request = { compare: [], success: [] })
 
 租约回答“我还是主吗”，修改版本回答“我计算时读到的配置还有效吗”。两个条件缺一不可。监视器把更新放进事务成功分支，最终把服务端的比较结果交还上层。若只做无条件写，较慢的一次重算可能覆盖较新的放置结果。
 
+**换一个条件推演**　假设下一监听版本为 42，配置键的修改版本也是 42。LESS 不含等号，主租约即使有效也不能覆盖它。改成 41 后还要检查调用者附加的比较项。
+
+对照[接管时检查池状态](../../mon/mon.js#L183)，再回到[M2 配置发布](architecture.md#layer-m2)。
+
 ## 回到调用现场
 
 旧监视器卡顿后恢复，还能覆盖新主的布局吗？
@@ -90,5 +100,7 @@ async save_pg_config(new_pg_config, etcd_request = { compare: [], success: [] })
 - **004-元数据请求重连**　[etcd_state_client_http.cpp](../../src/client/etcd_state_client_http.cpp#L12) · [etcd_state_client_http.h](../../src/client/etcd_state_client_http.h#L9)
 - **005-监视器状态源与订阅恢复**　[antietcd_adapter.js](../../mon/antietcd_adapter.js#L5) · [etcd_adapter.js](../../mon/etcd_adapter.js#L5)
 - **006-元数据权限及持久化过滤**　[vitastor_auth_filter.js](../../mon/vitastor_auth_filter.js#L21) · [vitastor_persist_filter.js](../../mon/vitastor_persist_filter.js#L6)
+
+**关联阅读**　[02　为什么可用磁盘未必能当主副本？](02-placement.md)　·　[回到 Monitor](architecture.md#role-m)
 
 [上一篇](README.md) · [目录](README.md) · [下一篇](02-placement.md)

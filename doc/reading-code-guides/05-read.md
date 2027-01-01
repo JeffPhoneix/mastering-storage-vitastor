@@ -1,12 +1,18 @@
+# 05　读快照时，缺失的区间去哪里找？
+
 [上一篇](04-transport.md) · [目录](README.md) · [下一篇](06-write.md)
 
-# 05　读快照时，缺失的区间去哪里找？
+[交接依据](architecture.md#arrows)　/　[O OSD 详图](images/role-O.svg)　/　[O1 主请求](architecture.md#layer-o1)　｜　相关角色　[Cluster Client](architecture.md#role-c)
+
+[![Vitastor 系统定位 · OSD](images/loc-05.svg)](images/loc-05.svg)
 
 再读 [124,136) 时，客户端分别组装两段结果。若一个子镜像只覆盖其中一部分，返回零、沿父镜像找数据和读取当前镜像是三种不同结果。先检查当前请求实际带来的链信息。
 
-![主副本中的读快照时，缺失的区间去哪里找](images/05.svg)
+[![O1 主请求 · 该 PG 是否仍处于活动状态](images/05.svg)](images/05.svg)
 
-图中从「准备读请求」开始，沿箭头追到「拼接有效区间」。下面按真实分支核对交接条件。
+只讨论已找到 PG 的链读。先按当前拓扑修正错误码，再判断是否还应该复查副本。否则一次成员变化很容易被误判为数据损坏。
+
+从[选择普通读或链读](../../src/osd/osd_primary.cpp#L401)进入。关键判断见[失败后放弃哪份中间结果](../../src/osd/osd_primary_chain.cpp#L79)。
 
 ## 1　选择普通读或链读
 
@@ -101,6 +107,10 @@ if (pg && (op_data->errcode == -EIO || op_data->errcode == -EDOM))
 
 有 PG 且错误仍是 EIO 或 EDOM 时，检查异常副本、释放临时缓冲和链读计划，回到前面的阶段重新取位图。只重发最后一次网络读可能继续使用已经过时的覆盖关系。
 
+**换一个条件推演**　先令链读出错为 EIO，再让 PG 在回调前失活。前一个判断会把错误改为 EPIPE，后面的损坏复查与释放重读分支便不会按原来的 EIO 进入。
+
+对照[先取覆盖范围再读数据](../../src/osd/osd_primary_chain.cpp#L56)，再回到[O1 主请求](architecture.md#layer-o1)。
+
 ## 回到调用现场
 
 读取数据时 PG 已经停用，能否直接把介质错误归因于坏副本？
@@ -113,5 +123,7 @@ if (pg && (op_data->errcode == -EIO || op_data->errcode == -EDOM))
 - **028-集群注册与放置变更**　[osd_cluster.cpp](../../src/osd/osd_cluster.cpp#L18)
 - **029-主副本读路径**　[osd_primary.cpp](../../src/osd/osd_primary.cpp#L17) · [osd_primary.h](../../src/osd/osd_primary.h#L10)
 - **030-快照链读取**　[osd_primary_chain.cpp](../../src/osd/osd_primary_chain.cpp#L8)
+
+**关联阅读**　[07　副本重连后，为什么还不能马上提供服务？](07-recovery.md)　·　[回到 OSD](architecture.md#role-o)
 
 [上一篇](04-transport.md) · [目录](README.md) · [下一篇](06-write.md)
