@@ -2,13 +2,13 @@
 
 [上一篇](10-journal.md) · [目录](README.md) · [下一篇](12-images.md)
 
-[交接依据](architecture.md#arrows)　/　[L 事件循环 详图](images/role-L.svg)　/　[L1 事件消费](architecture.md#layer-l1)　｜　相关角色　[Messenger](architecture.md#role-n)
+[交接依据](architecture.md#arrows)　/　[事件循环 详图](images/role-L.svg)　/　[事件消费](architecture.md#layer-l1)　｜　相关角色　[Messenger](architecture.md#role-n)
 
 [![Vitastor 系统定位 · 事件循环](images/loc-11.svg)](images/loc-11.svg)
 
 网络和磁盘都会把后续工作交给事件循环。考虑一个极端情况，所有槽位都已占满，而当前回调要立刻提交下一次读。归还顺序此时决定新操作能否排入队列。
 
-[![L1 事件消费 · 本条是否带 IORING_CQE_F_MORE](images/11.svg)](images/11.svg)
+[![事件消费 · 本条是否带 IORING_CQE_F_MORE](images/11.svg)](images/11.svg)
 
 完成事件带回的 user_data 指向可复用槽位。先判断这是否是最后一次通知，再判断回调能否移出。回调里可能立即申请同一个槽。
 
@@ -49,7 +49,7 @@ if (cqe->flags & IORING_CQE_F_MORE)
 
 **换一个条件推演**　假设回调会立即提交下一次 I/O。末次通知先摘走旧回调，可避免复用同一槽后覆盖它。多次通知中途仍需用原 user_data，提前归还会让后续结果找错对象。
 
-对照[把最后一次回调移到局部对象](../../src/util/ringloop.cpp#L196)，再回到[L1 事件消费](architecture.md#layer-l1)。
+对照[把最后一次回调移到局部对象](../../src/util/ringloop.cpp#L196)，再回到[事件消费](architecture.md#layer-l1)。
 
 ## 2　把最后一次回调移到局部对象
 

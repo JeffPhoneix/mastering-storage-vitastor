@@ -2,13 +2,13 @@
 
 [上一篇](09-heap.md) · [目录](README.md) · [下一篇](11-loop.md)
 
-[交接依据](architecture.md#arrows)　/　[S Blockstore 详图](images/role-S.svg)　/　[S2 并列实现](architecture.md#layer-s2)　｜　相关角色　[OSD](architecture.md#role-o)
+[交接依据](architecture.md#arrows)　/　[Blockstore 详图](images/role-S.svg)　/　[并列实现](architecture.md#layer-s2)　｜　相关角色　[OSD](architecture.md#role-o)
 
 [![Vitastor 系统定位 · Blockstore](images/loc-10.svg)](images/loc-10.svg)
 
 旧格式把已经整理的数据和日志中的更新分开管理。恢复时需要找出有效日志边界。运行时读请求既要遵守目标版本，也要识别删除记录，不能看到更老的干净副本就把它当作最新值。
 
-[![S2 并列实现 · 哪种情况要等，哪种情况拒绝](images/10.svg)](images/10.svg)
+[![并列实现 · 哪种情况要等，哪种情况拒绝](images/10.svg)](images/10.svg)
 
 回滚会逐条检查脏记录。等待写入、要求同步、遇到稳定删除记录停止扫描和拒绝回滚是四种结果。图选两种对照，正文给出另外两种。
 
@@ -86,7 +86,7 @@ else if (!IS_SYNCED(dirty_it->second.state))
 
 **换一个条件推演**　把已稳定记录换成删除标记，分支会跳出当前检查。再换成未同步的普通记录，返回的是先同步的指示。三个结果分别对应无法回滚、停止扫描和需要前置动作。
 
-对照[筛选可用脏记录](../../src/blockstore/v1/read.cpp#L659)，再回到[S2 并列实现](architecture.md#layer-s2)。
+对照[筛选可用脏记录](../../src/blockstore/v1/read.cpp#L659)，再回到[并列实现](architecture.md#layer-s2)。
 
 ## 回到调用现场
 

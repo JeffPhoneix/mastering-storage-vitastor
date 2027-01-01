@@ -2,13 +2,13 @@
 
 [上一篇](16-files.md) · [目录](README.md) · [返回总图](README.md)
 
-[交接依据](architecture.md#arrows)　/　[I CSI 详图](images/role-I.svg)　/　[I1 服务接口](architecture.md#layer-i1)　｜　相关角色　[vitastor-cli](architecture.md#role-a)　·　[块设备前端](architecture.md#role-b)
+[交接依据](architecture.md#arrows)　/　[CSI 详图](images/role-I.svg)　/　[服务接口](architecture.md#layer-i1)　｜　相关角色　[vitastor-cli](architecture.md#role-a)　·　[块设备前端](architecture.md#role-b)
 
 [![Vitastor 系统定位 · CSI](images/loc-17.svg)](images/loc-17.svg)
 
 控制器解决卷的身份和容量，节点端解决设备或文件系统如何呈现给工作负载。把同一卷的名称、暂存路径和 Pod 目标路径并排列出来，就能区分创建、暂存与发布失败。
 
-[![I1 服务接口 · 原镜像能否覆盖申请容量](images/17.svg)](images/17.svg)
+[![服务接口 · 原镜像能否覆盖申请容量](images/17.svg)](images/17.svg)
 
 只讨论控制器已识别重名错误并成功查到旧镜像的情况。复用卷与节点挂载分属两个调用，即使复用成功，也要等节点发布后才能从目标路径访问。
 
@@ -58,7 +58,7 @@ if (err != nil)
 
 **换一个条件推演**　申请 8 GiB，分别代入已有 4 GiB 和 8 GiB。后者只能越过容量检查。若暂存路径仍未就绪，就算控制器已返回卷标识，Pod 的目标目录也没有完成绑定。
 
-对照[把暂存点绑定给工作负载](../../csi/src/nodeserver.go#L1600)，再回到[I1 服务接口](architecture.md#layer-i1)。
+对照[把暂存点绑定给工作负载](../../csi/src/nodeserver.go#L1600)，再回到[服务接口](architecture.md#layer-i1)。
 
 ## 2　把暂存点绑定给工作负载
 

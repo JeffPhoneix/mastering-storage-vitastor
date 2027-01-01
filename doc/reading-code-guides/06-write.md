@@ -2,13 +2,13 @@
 
 [上一篇](05-read.md) · [目录](README.md) · [下一篇](07-recovery.md)
 
-[交接依据](architecture.md#arrows)　/　[O OSD 详图](images/role-O.svg)　/　[O1 主请求](architecture.md#layer-o1)　｜　相关角色　[Blockstore](architecture.md#role-s)　·　[Cluster Client](architecture.md#role-c)
+[交接依据](architecture.md#arrows)　/　[OSD 详图](images/role-O.svg)　/　[主请求](architecture.md#layer-o1)　｜　相关角色　[Blockstore](architecture.md#role-s)　·　[Cluster Client](architecture.md#role-c)
 
 [![Vitastor 系统定位 · OSD](images/loc-06.svg)](images/loc-06.svg)
 
 以 4 KiB 那段为例。同一对象上的并发写需要确定先后关系，主副本检查对象写队列，再计算要读的旧区间、选择写版本、提交本地与远端子操作。纠删码路径还要为部分覆盖准备旧数据和校验分片。
 
-[![O1 主请求 · 收齐后 PG 还是 ACTIVE 吗](images/06.svg)](images/06.svg)
+[![主请求 · 收齐后 PG 还是 ACTIVE 吗](images/06.svg)](images/06.svg)
 
 把成功数和失败数相加只说明回调收齐。恢复写状态机后，先看 PG 是否仍然活动，再检查部分成功需要怎样处理。
 
@@ -103,7 +103,7 @@ resume_5:
 
 **换一个条件推演**　把最后一份成功改成错误。done 加 errors 依然能达到 3，所以父状态机仍会恢复。若此时 PG 已失活，会先按 EPIPE 清理，不能从计数相等推出成功写入。
 
-对照[从子操作返回父操作](../../src/osd/osd_primary_subops.cpp#L763)，再回到[O1 主请求](architecture.md#layer-o1)。
+对照[从子操作返回父操作](../../src/osd/osd_primary_subops.cpp#L763)，再回到[主请求](architecture.md#layer-o1)。
 
 ## 4　部分成功怎样收尾
 

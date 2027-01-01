@@ -1,5 +1,9 @@
 # Vitastor 源码导读
 
+**[交互式架构图集](vitastor-atlas.html)**　17 章 · 50 张图　｜　[下载单文件 HTML](https://github.com/JeffPhoneix/mastering-storage-vitastor/raw/refs/heads/reading-code-branch-master/doc/reading-code-guides/vitastor-atlas.html)
+
+在 GitHub 文件页点右上角的 **Download raw file**，用浏览器打开下载的 `vitastor-atlas.html`。可离线切换章节、对照系统图与组件详图、放大图片。跳转正文和源码需要联网。
+
 **[先读架构与组件分层](architecture.md)**　·　[按 C++ 类型找持有关系](classes.md)　·　[按判断找源码](architecture.md#questions)
 
 从一笔跨条带写入开始。假设数据块为 128 KiB，位图粒度为 4 KiB，使用三副本，PG 条带宽度为 128 KiB，实际 PG 数为 8。客户端关闭写回，向普通镜像的 **124 KiB** 处写入 **12 KiB**。第一段落到 PG 1，第二段落到 PG 2。先追踪两份回调，再问设备上哪份版本能够经受重启。
@@ -12,9 +16,9 @@
 
 | 职责区域 | 按角色进入独立详图 |
 |---|---|
-| 控制面 | [I CSI](architecture.md#role-i)　·　[A vitastor-cli](architecture.md#role-a)　·　[K etcd 契约](architecture.md#role-k)　·　[M Monitor](architecture.md#role-m) |
-| 数据面 · 接入和寻址 | [F NFS 代理](architecture.md#role-f)　·　[V KV 库](architecture.md#role-v)　·　[C Cluster Client](architecture.md#role-c)　·　[B 块设备前端](architecture.md#role-b) |
-| 数据面 · 执行与设备 | [L 事件循环](architecture.md#role-l)　·　[S Blockstore](architecture.md#role-s)　·　[O OSD](architecture.md#role-o)　·　[N Messenger](architecture.md#role-n) |
+| 控制面 | [CSI](architecture.md#role-i)　·　[vitastor-cli](architecture.md#role-a)　·　[etcd 契约](architecture.md#role-k)　·　[Monitor](architecture.md#role-m) |
+| 数据面 · 接入和寻址 | [NFS 代理](architecture.md#role-f)　·　[KV 库](architecture.md#role-v)　·　[Cluster Client](architecture.md#role-c)　·　[块设备前端](architecture.md#role-b) |
+| 数据面 · 执行与设备 | [事件循环](architecture.md#role-l)　·　[Blockstore](architecture.md#role-s)　·　[OSD](architecture.md#role-o)　·　[Messenger](architecture.md#role-n) |
 
 [![Vitastor 各组件内部分层总览](images/layers.svg)](images/layers.svg)
 

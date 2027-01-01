@@ -2,13 +2,13 @@
 
 [上一篇](07-recovery.md) · [目录](README.md) · [下一篇](09-heap.md)
 
-[交接依据](architecture.md#arrows)　/　[S Blockstore 详图](images/role-S.svg)　/　[S1 格式选择](architecture.md#layer-s1)　｜　相关角色　[OSD](architecture.md#role-o)
+[交接依据](architecture.md#arrows)　/　[Blockstore 详图](images/role-S.svg)　/　[格式选择](architecture.md#layer-s1)　｜　相关角色　[OSD](architecture.md#role-o)
 
 [![Vitastor 系统定位 · Blockstore](images/loc-08.svg)](images/loc-08.svg)
 
 服务端把对象请求交到本地块存储接口。先在工厂处选定格式，再沿同一实例追踪。两套实现都进入生产库，读代码时不能把堆格式的元数据初始化接到旧日志引擎的回放流程。
 
-[![S1 格式选择 · meta_format 是否等于 HEAP 常量](images/08.svg)](images/08.svg)
+[![格式选择 · meta_format 是否等于 HEAP 常量](images/08.svg)](images/08.svg)
 
 同名函数在两套后端里都有实现。先用工厂选定实际类型，再读它的初始化和恢复路径，避免把旧格式的回滚条件套进堆格式。
 
@@ -42,7 +42,7 @@ blockstore_i* blockstore_i::create(blockstore_config_t & config, ring_loop_i *ri
 
 **换一个条件推演**　在两份实现中搜索相同的方法名之前，先记下工厂返回对象的命名空间。创建成功还需要后续设备校验。追查旧盘恢复应从 v1 索引开始，跳过堆格式的脏计数。
 
-对照[区分读与写队列](../../src/blockstore/blockstore_impl.cpp#L223)，再回到[S1 格式选择](architecture.md#layer-s1)。
+对照[区分读与写队列](../../src/blockstore/blockstore_impl.cpp#L223)，再回到[格式选择](architecture.md#layer-s1)。
 
 ## 2　区分读与写队列
 

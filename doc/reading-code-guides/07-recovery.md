@@ -2,13 +2,13 @@
 
 [上一篇](06-write.md) · [目录](README.md) · [下一篇](08-engine.md)
 
-[交接依据](architecture.md#arrows)　/　[O OSD 详图](images/role-O.svg)　/　[O3 恢复](architecture.md#layer-o3)　｜　相关角色　[etcd 契约](architecture.md#role-k)
+[交接依据](architecture.md#arrows)　/　[OSD 详图](images/role-O.svg)　/　[恢复](architecture.md#layer-o3)　｜　相关角色　[etcd 契约](architecture.md#role-k)
 
 [![Vitastor 系统定位 · OSD](images/loc-07.svg)](images/loc-07.svg)
 
 假设 PG 2 的一个成员掉线，另一份副本可能记有更新但尚未稳定的版本。新一轮对等协商需要检查当前和历史集合、可用角色及对象版本，再决定哪些记录可以前进，哪些需要回滚。
 
-[![O3 恢复 · 此时 PG 是否仍在活动](images/07.svg)](images/07.svg)
+[![恢复 · 此时 PG 是否仍在活动](images/07.svg)](images/07.svg)
 
 恢复批次最后一个回调负责摘除批对象。记录错误后，还要根据 PG 的当前状态决定重新协商还是继续原来的状态转换。
 
@@ -76,7 +76,7 @@ if (fb->flush_done == fb->flush_ops)
 
 **换一个条件推演**　先让两项中的第一项失败，观察批对象还在。最后一项完成才清空 flush_batch。再用 PG_ACTIVE 区分 repeer_pg 和 continue_pg，不能从连接恢复直接跳到可服务。
 
-对照[拒绝证据不足的激活](../../src/osd/osd_peering.cpp#L452)，再回到[O3 恢复](architecture.md#layer-o3)。
+对照[拒绝证据不足的激活](../../src/osd/osd_peering.cpp#L452)，再回到[恢复](architecture.md#layer-o3)。
 
 ## 回到调用现场
 

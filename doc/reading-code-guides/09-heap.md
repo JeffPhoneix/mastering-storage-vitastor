@@ -2,13 +2,13 @@
 
 [上一篇](08-engine.md) · [目录](README.md) · [下一篇](10-journal.md)
 
-[交接依据](architecture.md#arrows)　/　[S Blockstore 详图](images/role-S.svg)　/　[S2 并列实现](architecture.md#layer-s2)　｜　相关角色　[事件循环](architecture.md#role-l)
+[交接依据](architecture.md#arrows)　/　[Blockstore 详图](images/role-S.svg)　/　[并列实现](architecture.md#layer-s2)　｜　相关角色　[事件循环](architecture.md#role-l)
 
 [![Vitastor 系统定位 · Blockstore](images/loc-09.svg)](images/loc-09.svg)
 
 本地写入要管理设备队列深度、元数据和同步依赖。以稳定写为例，前一笔同步可能已经接管了这批写的刷盘责任，此时新进来的同步请求看到的是一组已经清零的待处理计数。
 
-[![S2 并列实现 · fsyncs_inflight 是否归零](images/09.svg)](images/09.svg)
+[![并列实现 · fsyncs_inflight 是否归零](images/09.svg)](images/09.svg)
 
 没有新脏写只说明当前没有待发工作。上一批可能已取走全部脏写并提交同步，设备却还没报告完成。这里的返回值是内部调度信号。
 
@@ -74,7 +74,7 @@ if (!has_unsynced())
 
 **换一个条件推演**　让前一个同步批次接走所有脏写，但保留一次设备同步在途。此时新请求看不到未同步数据，仍然不能立即完成。比较最后一条完成事件到来前后的返回值。
 
-对照[识别新请求和恢复执行](../../src/blockstore/blockstore_write.cpp#L165)，再回到[S2 并列实现](architecture.md#layer-s2)。
+对照[识别新请求和恢复执行](../../src/blockstore/blockstore_write.cpp#L165)，再回到[并列实现](architecture.md#layer-s2)。
 
 ## 回到调用现场
 

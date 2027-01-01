@@ -2,13 +2,13 @@
 
 [上一篇](01-monitor.md) · [目录](README.md) · [下一篇](03-split.md)
 
-[交接依据](architecture.md#arrows)　/　[M Monitor 详图](images/role-M.svg)　/　[M1 布局计算](architecture.md#layer-m1)　｜　相关角色　[etcd 契约](architecture.md#role-k)
+[交接依据](architecture.md#arrows)　/　[Monitor 详图](images/role-M.svg)　/　[布局计算](architecture.md#layer-m1)　｜　相关角色　[etcd 契约](architecture.md#role-k)
 
 [![Vitastor 系统定位 · Monitor](images/loc-02.svg)](images/loc-02.svg)
 
 放置组（PG）把对象到设备的映射分成两步。客户端先算 PG，控制面决定这组对象由哪些 OSD 承担。选设备要考虑故障域，还要核对数据布局。
 
-[![M1 布局计算 · 允许迁主、best 本轮未接新主且旧主在本池至少多管 2 个主 PG 吗](images/02.svg)](images/02.svg)
+[![布局计算 · 允许迁主、best 本轮未接新主且旧主在本池至少多管 2 个主 PG 吗](images/02.svg)](images/02.svg)
 
 先剔除不合格节点，再比较存活候选。旧主若已不在候选中，均衡偏好就无法保住它。仍在候选时才需要检查目标本轮是否已经接任新主，以及两端在本池各自担任主节点的 PG 数。
 
@@ -64,7 +64,7 @@ return best;
 
 **换一个条件推演**　让 current 在本池承担 6 个主 PG，best 承担 4 个。差值超过 1 仍不足以预测迁主，还要令 gained 存在且 best 本轮还没有接任新的主 PG。再删掉旧主的候选资格，对比两个返回点。
 
-对照[剔除布局冲突的叶节点](../../mon/osd_tree.js#L279)，再回到[M1 布局计算](architecture.md#layer-m1)。
+对照[剔除布局冲突的叶节点](../../mon/osd_tree.js#L279)，再回到[布局计算](architecture.md#layer-m1)。
 
 ## 回到调用现场
 

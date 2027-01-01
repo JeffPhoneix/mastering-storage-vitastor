@@ -2,13 +2,13 @@
 
 [上一篇](03-split.md) · [目录](README.md) · [下一篇](05-read.md)
 
-[交接依据](architecture.md#arrows)　/　[N Messenger 详图](images/role-N.svg)　/　[N1 消息传输](architecture.md#layer-n1)　｜　相关角色　[Cluster Client](architecture.md#role-c)　·　[事件循环](architecture.md#role-l)
+[交接依据](architecture.md#arrows)　/　[Messenger 详图](images/role-N.svg)　/　[消息传输](architecture.md#layer-n1)　｜　相关角色　[Cluster Client](architecture.md#role-c)　·　[事件循环](architecture.md#role-l)
 
 [![Vitastor 系统定位 · Messenger](images/loc-04.svg)](images/loc-04.svg)
 
 跟住前一章的 8 KiB 分片。应用持有数据缓冲区，消息层维护连接和收发位置。排入发送队列、内核通知可回收、对端拼好请求和远端写入成功是四个观察点。
 
-[![N1 消息传输 · 本次通知之后还有通知吗](images/04.svg)](images/04.svg)
+[![消息传输 · 本次通知之后还有通知吗](images/04.svg)](images/04.svg)
 
 这里跟踪的是一次发送对连接的引用。通知次数可以多于提交次数，直到最后一次才减引用。收到通知仍无法判断接收方是否执行了这笔写。
 
@@ -56,7 +56,7 @@ bool osd_messenger_t::handle_send(int result, bool prev, bool more, osd_client_t
 
 **换一个条件推演**　设连接已停止且 refs 为 1。首次通知若带 more，函数不会在这里把计数降到零。末次才可能销毁连接。对端是否收齐整包要看接收位置，写成功还要等业务应答。
 
-对照[确认逻辑包是否齐全](../../src/client/msgr_receive.cpp#L1439)，再回到[N1 消息传输](architecture.md#layer-n1)。
+对照[确认逻辑包是否齐全](../../src/client/msgr_receive.cpp#L1439)，再回到[消息传输](architecture.md#layer-n1)。
 
 ## 2　确认逻辑包是否齐全
 

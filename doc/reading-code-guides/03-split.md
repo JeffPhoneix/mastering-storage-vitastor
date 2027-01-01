@@ -2,13 +2,13 @@
 
 [上一篇](02-placement.md) · [目录](README.md) · [下一篇](04-transport.md)
 
-[交接依据](architecture.md#arrows)　/　[C Cluster Client 详图](images/role-C.svg)　/　[C1 分片执行](architecture.md#layer-c1)　｜　相关角色　[OSD](architecture.md#role-o)
+[交接依据](architecture.md#arrows)　/　[Cluster Client 详图](images/role-C.svg)　/　[分片执行](architecture.md#layer-c1)　｜　相关角色　[OSD](architecture.md#role-o)
 
 [![Vitastor 系统定位 · Cluster Client](images/loc-03.svg)](images/loc-03.svg)
 
 假设普通三副本池已有 8 个 PG，数据块和 PG 条带均为 128 KiB，位图粒度为 4 KiB。关闭客户端写回，使用普通写，偏移 124 KiB，长度 12 KiB。区间是左闭右开的 [124,136)。
 
-[![C1 分片执行 · 是否要求按新布局重新切片](images/03.svg)](images/03.svg)
+[![分片执行 · 是否要求按新布局重新切片](images/03.svg)](images/03.svg)
 
 两段写不一定一起重试。沿父操作回收分片的路径，先确认没有仍在使用旧数组的请求，再检查是否重切。旧片已完成的标志只在布局仍适用时有意义。
 
@@ -121,7 +121,7 @@ else
 
 **换一个条件推演**　固定区间 [124,136) KiB。仅断连时应先找 PART_DONE。若同时改变 PG 映射并置位 needs_reslice，就连已成功部分的旧分片描述也会被丢弃。丢弃描述不撤销设备写入。
 
-对照[求交集并定位 PG](../../src/client/cluster_client.cpp#L1992)，再回到[C1 分片执行](architecture.md#layer-c1)。
+对照[求交集并定位 PG](../../src/client/cluster_client.cpp#L1992)，再回到[分片执行](architecture.md#layer-c1)。
 
 ## 切片已经保存了偏移，消息返回时怎么找回同一片？
 

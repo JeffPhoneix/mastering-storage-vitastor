@@ -6,9 +6,9 @@
 
 ## 先选一个持有关系
 
-1. [C1　分片回调如何找到父请求？](#type-1)
+1. [Cluster Client / 分片执行　分片回调如何找到父请求？](#type-1)
 
-2. [O1　主请求收尾时释放哪些状态？](#type-2)
+2. [OSD / 主请求　主请求收尾时释放哪些状态？](#type-2)
 
 本页只展开下列两个问题直接涉及的类型及字段。实心菱形贴在按值持有者一侧，箭头从指针持有者指向被引用对象。指针本身不说明谁释放，嵌套声明也不代表按值持有。表中直接基类按当前头文件的声明列出。
 
@@ -19,7 +19,7 @@
 
 <a id="type-1"></a>
 
-## C1　分片回调如何找到父请求？
+## Cluster Client / 分片执行　分片回调如何找到父请求？
 
 [![分片回调如何找到父请求？](images/types-1.svg)](images/types-1.svg)
 
@@ -33,11 +33,11 @@
 
 核对成员　[parent](../../src/client/cluster_client.h#L39) · [op](../../src/client/cluster_client.h#L53)
 
-[回到 C1](architecture.md#layer-c1) · [沿请求继续读](03-split.md) · [返回问题](#topics)
+[回到Cluster Client / 分片执行](architecture.md#layer-c1) · [沿请求继续读](03-split.md) · [返回问题](#topics)
 
 <a id="type-2"></a>
 
-## O1　主请求收尾时释放哪些状态？
+## OSD / 主请求　主请求收尾时释放哪些状态？
 
 [![主请求收尾时释放哪些状态？](images/types-2.svg)](images/types-2.svg)
 
@@ -51,4 +51,4 @@
 
 核对成员　[oid](../../src/osd/osd_primary.h#L47) · [subops](../../src/osd/osd_primary.h#L63)
 
-[回到 O1](architecture.md#layer-o1) · [沿请求继续读](06-write.md) · [返回问题](#topics)
+[回到OSD / 主请求](architecture.md#layer-o1) · [沿请求继续读](06-write.md) · [返回问题](#topics)

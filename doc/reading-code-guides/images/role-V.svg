@@ -7,10 +7,10 @@
 <rect x="0" y="0" width="1060" height="405" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
 <text x="30" y="36" font-size="18.0" fill="#355673" font-weight="700" text-anchor="start" data-max="620">Vitastor    /    数据面 · 接入和寻址</text>
 <text x="1030" y="36" font-size="17.0" fill="#006c66" font-weight="700" text-anchor="end" data-max="370">同层横排   ·   分工与状态归属</text>
-<text x="30" y="78" font-size="25.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="990">V    KV 库     /     索引块与条件写</text>
+<text x="30" y="78" font-size="25.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="990">KV 库     /     索引块与条件写</text>
 <g id="V1">
 <rect x="20" y="100" width="1020" height="122" rx="10" fill="#eef4fa" stroke="#638197" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="44" y="128" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="920">V1    版本更新</text>
+<text x="44" y="128" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="920">版本更新</text>
 <rect x="40.0" y="141" width="486.0" height="69" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
 <text x="283.0" y="169" font-size="20.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="466.0">kv_db</text>
 <text x="283.0" y="197" font-size="17.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="468.0">根据块所在区域的已知版本生成条件写。</text>

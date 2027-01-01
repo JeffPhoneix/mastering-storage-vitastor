@@ -2,13 +2,13 @@
 
 [上一篇](15-rpc.md) · [目录](README.md) · [下一篇](17-csi.md)
 
-[交接依据](architecture.md#arrows)　/　[F NFS 代理 详图](images/role-F.svg)　/　[F2 文件操作](architecture.md#layer-f2)　｜　相关角色　[Cluster Client](architecture.md#role-c)
+[交接依据](architecture.md#arrows)　/　[NFS 代理 详图](images/role-F.svg)　/　[文件操作](architecture.md#layer-f2)　｜　相关角色　[Cluster Client](architecture.md#role-c)
 
 [![Vitastor 系统定位 · NFS 代理](images/loc-16.svg)](images/loc-16.svg)
 
 先看数据实际存在哪里。小文件可能寄存在共享 inode 的一个区间中，独占文件则直接按自身 inode 和偏移写入。它们对上层暴露同一个文件接口，却需要不同的地址换算。
 
-[![F2 文件操作 · 写成功且要求稳定，又未即时提交吗](images/16.svg)](images/16.svg)
+[![文件操作 · 写成功且要求稳定，又未即时提交吗](images/16.svg)](images/16.svg)
 
 先锁定共享文件的原地写。只有写成功、调用者要求稳定、且本次没有即时提交，才会发出额外同步。同步回调随后恢复原状态机。
 
@@ -45,7 +45,7 @@ resume_7:
 
 **换一个条件推演**　把共享区间改成独占文件，比较回调恢复点 8 和 14。两者都可要求一次同步，但后续分别面对共享属性和文件长度。数据写失败时跳过同步也不能发布成功。
 
-对照[追到集群同步回调](../../src/nfs/nfs_kv_write.cpp#L545)，再回到[F2 文件操作](architecture.md#layer-f2)。
+对照[追到集群同步回调](../../src/nfs/nfs_kv_write.cpp#L545)，再回到[文件操作](architecture.md#layer-f2)。
 
 ## 2　对比独占文件
 

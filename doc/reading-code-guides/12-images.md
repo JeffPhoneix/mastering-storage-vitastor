@@ -2,13 +2,13 @@
 
 [上一篇](11-loop.md) · [目录](README.md) · [下一篇](13-devices.md)
 
-[交接依据](architecture.md#arrows)　/　[A vitastor-cli 详图](images/role-A.svg)　/　[A1 镜像创建](architecture.md#layer-a1)　｜　相关角色　[etcd 契约](architecture.md#role-k)
+[交接依据](architecture.md#arrows)　/　[vitastor-cli 详图](images/role-A.svg)　/　[镜像创建](architecture.md#layer-a1)　｜　相关角色　[etcd 契约](architecture.md#role-k)
 
 [![Vitastor 系统定位 · vitastor-cli](images/loc-12.svg)](images/loc-12.svg)
 
 把镜像名、镜像编号和可选的父镜像看成一组必须相互吻合的记录。两个进程可能同时读到同一空闲编号。只依靠进程内锁，另一个客户端仍可能抢先完成。
 
-[![A1 镜像创建 · 事务失败后，名字键是否已有值](images/12.svg)](images/12.svg)
+[![镜像创建 · 事务失败后，名字键是否已有值](images/12.svg)](images/12.svg)
 
 一次比较失败可能由不同的键引起。先看失败响应里第一项查到的名字键，再判断是否要核对父镜像版本。错误码由这些结果共同决定。
 
@@ -88,7 +88,7 @@ parent->cli->st_cli->insert_inode_config(new_cfg);
 
 **换一个条件推演**　让名称保持空闲，仅修改父镜像版本。比较事务也会失败，但第一份范围结果为空。若把所有失败统一翻译成重名，重试者就会忽略真正过期的父镜像信息。
 
-对照[把请求发出和事务响应分开](../../src/cmd/cli_create.cpp#L300)，再回到[A1 镜像创建](architecture.md#layer-a1)。
+对照[把请求发出和事务响应分开](../../src/cmd/cli_create.cpp#L300)，再回到[镜像创建](architecture.md#layer-a1)。
 
 ## 回到调用现场
 

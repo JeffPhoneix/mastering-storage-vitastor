@@ -5,12 +5,12 @@
 <marker id="tip3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#bd303d"/></marker>
 </defs>
 <rect x="0" y="0" width="1060" height="574" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="26" y="36" font-size="21.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="810">Vitastor   /   数据面 · 接入和寻址   /   C  Cluster Client</text>
-<text x="1030" y="36" font-size="17.9" fill="#bd303d" font-weight="700" text-anchor="end" data-max="180">第 03 章   ·   C1</text>
+<text x="26" y="36" font-size="21.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="810">Vitastor   /   数据面 · 接入和寻址   /   Cluster Client</text>
+<text x="1030" y="36" font-size="18.0" fill="#bd303d" font-weight="700" text-anchor="end" data-max="248">第 03 章   ·   分片执行</text>
 <rect x="20" y="56" width="1020" height="502" rx="12" fill="white" stroke="#355673" stroke-width="1.3" stroke-dasharray="6 5"/>
 <g id="C1">
 <rect x="37" y="73" width="986" height="48" rx="7" fill="#fff4f2" stroke="#bd303d" stroke-width="2.6" stroke-dasharray="7 4"/>
-<text x="54" y="104" font-size="18.0" fill="#bd303d" font-weight="700" text-anchor="start" data-max="190">C1    分片执行</text>
+<text x="54" y="104" font-size="18.0" fill="#bd303d" font-weight="700" text-anchor="start" data-max="190">分片执行</text>
 <rect x="249.0" y="79" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
 <text x="435.25" y="104" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="368.5">slice_rw</text>
 <rect x="629.5" y="79" width="372.5" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
@@ -18,7 +18,7 @@
 </g>
 <g id="C2">
 <rect x="37" y="130" width="986" height="48" rx="7" fill="#f1f6fb" stroke="#638197" stroke-width="1.5" stroke-dasharray="7 4"/>
-<text x="54" y="161" font-size="18.0" fill="#355673" font-weight="700" text-anchor="start" data-max="190">C2    发送选择</text>
+<text x="54" y="161" font-size="18.0" fill="#355673" font-weight="700" text-anchor="start" data-max="190">发送选择</text>
 <rect x="249.0" y="136" width="753.0" height="36" rx="6" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
 <text x="625.5" y="161" font-size="18.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="749.0">try_send</text>
 </g>
@@ -26,7 +26,7 @@
 <line x1="530" y1="237" x2="530" y2="269" stroke="#355673" stroke-width="2.2" marker-end="url(#tip2)" />
 <text x="545" y="259" font-size="16.0" fill="#355673" font-weight="700" text-anchor="start" data-max="427">检查 needs_reslice</text>
 <rect x="140" y="270" width="780" height="84" rx="9" fill="#fff5f2" stroke="#bd303d" stroke-width="2.4" stroke-dasharray="none"/>
-<text x="530" y="301" font-size="17.0" fill="#bd303d" font-weight="700" text-anchor="middle" data-max="745">C1   /   cluster_client.cpp   L1836   ·   决定哪些分片需要重试</text>
+<text x="530" y="301" font-size="17.0" fill="#bd303d" font-weight="700" text-anchor="middle" data-max="745">cluster_client.cpp   L1836   ·   决定哪些分片需要重试</text>
 <text x="530" y="337" font-size="22.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="745">是否要求按新布局重新切片？</text>
 <line x1="390" y1="354" x2="285" y2="432" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="290" y="392" font-size="18.0" fill="#006c66" font-weight="700" text-anchor="end" data-max="223">沿用布局</text>

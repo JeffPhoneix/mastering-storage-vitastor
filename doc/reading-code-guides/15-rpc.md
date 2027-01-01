@@ -2,13 +2,13 @@
 
 [上一篇](14-kv.md) · [目录](README.md) · [下一篇](16-files.md)
 
-[交接依据](architecture.md#arrows)　/　[F NFS 代理 详图](images/role-F.svg)　/　[F1 协议分派](architecture.md#layer-f1)　｜　相关角色　[KV 库](architecture.md#role-v)
+[交接依据](architecture.md#arrows)　/　[NFS 代理 详图](images/role-F.svg)　/　[协议分派](architecture.md#layer-f1)　｜　相关角色　[KV 库](architecture.md#role-v)
 
 [![Vitastor 系统定位 · NFS 代理](images/loc-15.svg)](images/loc-15.svg)
 
 接收缓冲区里有一条完整消息，还得确认它是发给服务端的调用，并找到能处理该程序号、版本和过程号的函数。异步处理器可能在下一次事件循环中才开始读取消息字段。
 
-[![F1 协议分派 · 处理器是否返回非零引用标志](images/15.svg)](images/15.svg)
+[![协议分派 · 处理器是否返回非零引用标志](images/15.svg)](images/15.svg)
 
 协议分派的返回值告诉外层请求对象是否仍被持有。文件操作的结果要沿对应处理器和异步回复继续找。
 
@@ -78,7 +78,7 @@ return ref;
 
 **换一个条件推演**　让处理器提交异步写后立即返回。要判断消息还能否回收，检查 handler_fn 的返回值与 referenced 的赋值。RPC_SUCCESS 在调用前已经写入，无法说明文件写的结果。
 
-对照[拒绝无法分派的输入](../../src/nfs/nfs_proxy.cpp#L1544)，再回到[F1 协议分派](architecture.md#layer-f1)。
+对照[拒绝无法分派的输入](../../src/nfs/nfs_proxy.cpp#L1544)，再回到[协议分派](architecture.md#layer-f1)。
 
 ## 回到调用现场
 

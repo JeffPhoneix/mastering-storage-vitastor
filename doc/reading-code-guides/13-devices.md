@@ -2,13 +2,13 @@
 
 [上一篇](12-images.md) · [目录](README.md) · [下一篇](14-kv.md)
 
-[交接依据](architecture.md#arrows)　/　[B 块设备前端 详图](images/role-B.svg)　/　[B1 协议接入](architecture.md#layer-b1)　｜　相关角色　[Cluster Client](architecture.md#role-c)
+[交接依据](architecture.md#arrows)　/　[块设备前端 详图](images/role-B.svg)　/　[协议接入](architecture.md#layer-b1)　｜　相关角色　[Cluster Client](architecture.md#role-c)
 
 [![Vitastor 系统定位 · 块设备前端](images/loc-13.svg)](images/loc-13.svg)
 
 从 Linux NBD 前端再看那笔 12 KiB 写入。内核传来的请求头给出长度，实际写入的数据还在后面。读、刷新和有载荷的写由此走向不同的接收状态。QEMU 和 ublk 是另外的接入方式，不会先经过 NBD。
 
-[![B1 协议接入 · 当前监视配置是否禁止写入](images/13.svg)](images/13.svg)
+[![协议接入 · 当前监视配置是否禁止写入](images/13.svg)](images/13.svg)
 
 把请求头和写入载荷的到达分开。按名字打开的镜像在收齐数据时还要重新看监视配置，收到完整载荷也可能在本地结束。
 
@@ -89,7 +89,7 @@ read_state = CL_READ_HDR;
 
 **换一个条件推演**　在头部到达后、最后一个数据字节到达前切换只读标志。进入数据完成分支时重新读取配置。显式指定 inode 的调用不满足同一个条件，不能直接推广。
 
-对照[切换接收目标](../../src/client/nbd_proxy.cpp#L1798)，再回到[B1 协议接入](architecture.md#layer-b1)。
+对照[切换接收目标](../../src/client/nbd_proxy.cpp#L1798)，再回到[协议接入](architecture.md#layer-b1)。
 
 ## 回到调用现场
 

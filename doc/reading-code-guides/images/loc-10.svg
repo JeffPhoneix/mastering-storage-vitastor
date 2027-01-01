@@ -6,130 +6,130 @@
 </defs>
 <rect x="0" y="0" width="1120" height="693" rx="0" fill="#f7fafc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
 <text x="26" y="36" font-size="24.0" fill="#102d48" font-weight="700" text-anchor="start" data-max="420">Vitastor   /   系统交互</text>
-<text x="1094" y="35" font-size="17.0" fill="#bd303d" font-weight="700" text-anchor="end" data-max="560">第 10 章   ·   红框定位  S · O</text>
+<text x="1094" y="35" font-size="17.0" fill="#bd303d" font-weight="700" text-anchor="end" data-max="688">第 10 章   ·   红框定位  Blockstore · OSD</text>
 <rect x="14" y="55" width="1092" height="138" rx="12" fill="#f4f2fb" stroke="#6245a5" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="34" y="79" font-size="16.0" fill="#6245a5" font-weight="700" text-anchor="start" data-max="470">控制面</text>
 <g id="role-I">
 <rect x="46" y="90" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="140" y="121" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">I   CSI</text>
+<text x="140" y="121" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">CSI</text>
 <text x="140" y="150" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">卷与挂载生命周期</text>
 </g>
 <g id="role-A">
 <rect x="326" y="90" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="420" y="121" font-size="17.8" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">A   vitastor-cli</text>
+<text x="420" y="121" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">vitastor-cli</text>
 <text x="420" y="150" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">镜像名称与编号</text>
 </g>
 <g id="role-K">
 <rect x="606" y="90" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="700" y="121" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">K   etcd 契约</text>
+<text x="700" y="121" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">etcd 契约</text>
 <text x="700" y="150" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">版本与订阅</text>
 </g>
 <g id="role-M">
 <rect x="886" y="90" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="980" y="121" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">M   Monitor</text>
+<text x="980" y="121" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">Monitor</text>
 <text x="980" y="150" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">池布局与主选择</text>
 </g>
 <rect x="14" y="225" width="1092" height="138" rx="12" fill="#eef6f6" stroke="#006c66" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="34" y="249" font-size="16.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="470">数据面 · 接入和寻址</text>
 <g id="role-F">
 <rect x="46" y="260" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="140" y="291" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">F   NFS 代理</text>
+<text x="140" y="291" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">NFS 代理</text>
 <text x="140" y="320" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">RPC 分派与文件状态</text>
 </g>
 <g id="role-V">
 <rect x="326" y="260" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="420" y="291" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">V   KV 库</text>
+<text x="420" y="291" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">KV 库</text>
 <text x="420" y="320" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">索引块与条件写</text>
 </g>
 <g id="role-C">
 <rect x="606" y="260" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="700" y="291" font-size="15.9" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">C   Cluster Client</text>
+<text x="700" y="291" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">Cluster Client</text>
 <text x="700" y="320" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">镜像区间与分片</text>
 </g>
 <g id="role-B">
 <rect x="886" y="260" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="980" y="291" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">B   块设备前端</text>
+<text x="980" y="291" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">块设备前端</text>
 <text x="980" y="320" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">请求头与数据区</text>
 </g>
 <rect x="14" y="395" width="1092" height="138" rx="12" fill="#eef6f6" stroke="#006c66" stroke-width="1.2" stroke-dasharray="6 5"/>
 <text x="34" y="419" font-size="16.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="470">数据面 · 执行与设备</text>
 <g id="role-L">
 <rect x="46" y="430" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="140" y="461" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">L   事件循环</text>
+<text x="140" y="461" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">事件循环</text>
 <text x="140" y="490" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">完成槽与回调</text>
 </g>
 <g id="role-S">
 <rect x="326" y="430" width="188" height="78" rx="9" fill="white" stroke="#bd303d" stroke-width="3.5" stroke-dasharray="none"/>
-<text x="420" y="461" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">S   Blockstore</text>
+<text x="420" y="461" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">Blockstore</text>
 <text x="420" y="490" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">本地版本与持久化</text>
 </g>
 <g id="role-O">
 <rect x="606" y="430" width="188" height="78" rx="9" fill="white" stroke="#bd303d" stroke-width="3.5" stroke-dasharray="none"/>
-<text x="700" y="461" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">O   OSD</text>
+<text x="700" y="461" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">OSD</text>
 <text x="700" y="490" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">对象版本与副本</text>
 </g>
 <g id="role-N">
 <rect x="886" y="430" width="188" height="78" rx="9" fill="white" stroke="#d2dfe8" stroke-width="1.5" stroke-dasharray="none"/>
-<text x="980" y="461" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">N   Messenger</text>
+<text x="980" y="461" font-size="19.0" fill="#102d48" font-weight="700" text-anchor="middle" data-max="177">Messenger</text>
 <text x="980" y="490" font-size="16.0" fill="#355673" font-weight="400" text-anchor="middle" data-max="178">收发与连接引用</text>
 </g>
-<g id="edge-IA" data-from="role-I" data-to="role-A"><title>I → A · 创建镜像 · 本机命令行</title>
+<g id="edge-IA" data-from="role-I" data-to="role-A"><title>CSI → vitastor-cli · 创建镜像 · 本机命令行</title>
 <line x1="234" y1="136" x2="326" y2="136" stroke="#6245a5" stroke-width="2.2" marker-end="url(#tip1)" stroke-dasharray="6 4"/>
 <text x="280.0" y="130" font-size="15.0" fill="#6245a5" font-weight="700" text-anchor="middle" data-max="85">创建镜像</text>
 </g>
-<g id="edge-AK" data-from="role-A" data-to="role-K"><title>A → K · 写入索引 · etcd 事务</title>
+<g id="edge-AK" data-from="role-A" data-to="role-K"><title>vitastor-cli → etcd 契约 · 写入索引 · etcd 事务</title>
 <line x1="514" y1="136" x2="606" y2="136" stroke="#6245a5" stroke-width="2.2" marker-end="url(#tip1)" stroke-dasharray="6 4"/>
 <text x="560.0" y="130" font-size="15.0" fill="#6245a5" font-weight="700" text-anchor="middle" data-max="85">写入索引</text>
 </g>
-<g id="edge-MK" data-from="role-M" data-to="role-K"><title>M → K · 发布布局 · etcd /kv/txn</title>
+<g id="edge-MK" data-from="role-M" data-to="role-K"><title>Monitor → etcd 契约 · 发布布局 · etcd /kv/txn</title>
 <line x1="886" y1="136" x2="794" y2="136" stroke="#6245a5" stroke-width="2.2" marker-end="url(#tip1)" stroke-dasharray="6 4"/>
 <text x="840.0" y="130" font-size="15.0" fill="#6245a5" font-weight="700" text-anchor="middle" data-max="85">发布布局</text>
 </g>
-<g id="edge-FV" data-from="role-F" data-to="role-V"><title>F → V · 更新索引 · 进程内接口</title>
+<g id="edge-FV" data-from="role-F" data-to="role-V"><title>NFS 代理 → KV 库 · 更新索引 · 进程内接口</title>
 <line x1="234" y1="306" x2="326" y2="306" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="280.0" y="300" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="85">更新索引</text>
 </g>
-<g id="edge-VC" data-from="role-V" data-to="role-C"><title>V → C · 条件写块 · 进程内接口</title>
+<g id="edge-VC" data-from="role-V" data-to="role-C"><title>KV 库 → Cluster Client · 条件写块 · 进程内接口</title>
 <line x1="514" y1="306" x2="606" y2="306" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="560.0" y="300" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="85">条件写块</text>
 </g>
-<g id="edge-BC" data-from="role-B" data-to="role-C"><title>B → C · 提交读写 · 进程内接口</title>
+<g id="edge-BC" data-from="role-B" data-to="role-C"><title>块设备前端 → Cluster Client · 提交读写 · 进程内接口</title>
 <line x1="886" y1="306" x2="794" y2="306" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="840.0" y="300" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="85">提交读写</text>
 </g>
-<g id="edge-KC" data-from="role-K" data-to="role-C"><title>K → C · 配置变更 · etcd 配置事件</title>
+<g id="edge-KC" data-from="role-K" data-to="role-C"><title>etcd 契约 → Cluster Client · 配置变更 · etcd 配置事件</title>
 <line x1="719" y1="168" x2="719" y2="260" stroke="#6245a5" stroke-width="2.2" marker-end="url(#tip1)" stroke-dasharray="6 4"/>
 <text x="725" y="212" font-size="15.0" fill="#6245a5" font-weight="700" text-anchor="start" data-max="83">配置变更</text>
 </g>
-<g id="edge-CO" data-from="role-C" data-to="role-O"><title>C → O · 请求主端 · OSD 消息，经 N</title>
+<g id="edge-CO" data-from="role-C" data-to="role-O"><title>Cluster Client → OSD · 请求主端 · OSD 消息，经 N</title>
 <path d="M714 338 Q725.0 384.0 714 430" fill="none" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="725" y="382" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="start" data-max="83">请求主端</text>
 </g>
-<g id="edge-OS" data-from="role-O" data-to="role-S"><title>O → S · 本地入队 · 本机入队</title>
+<g id="edge-OS" data-from="role-O" data-to="role-S"><title>OSD → Blockstore · 本地入队 · 本机入队</title>
 <path d="M606 480 Q560.0 491.0 514 480" fill="none" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="560.0" y="503" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="85">本地入队</text>
 </g>
-<g id="edge-ON" data-from="role-O" data-to="role-N"><title>O → N · 发送副本 · OSD 子操作消息</title>
+<g id="edge-ON" data-from="role-O" data-to="role-N"><title>OSD → Messenger · 发送副本 · OSD 子操作消息</title>
 <line x1="794" y1="476" x2="886" y2="476" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="840.0" y="470" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="85">发送副本</text>
 </g>
-<g id="edge-LS" data-from="role-L" data-to="role-S"><title>L → S · 调度循环 · 进程内接口</title>
+<g id="edge-LS" data-from="role-L" data-to="role-S"><title>事件循环 → Blockstore · 调度循环 · 进程内接口</title>
 <line x1="234" y1="476" x2="326" y2="476" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="280.0" y="470" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="85">调度循环</text>
 </g>
-<g id="edge-OC" data-from="role-O" data-to="role-C"><title>O → C · 回复分片 · OSD 应答，经 N</title>
+<g id="edge-OC" data-from="role-O" data-to="role-C"><title>OSD → Cluster Client · 回复分片 · OSD 应答，经 N</title>
 <path d="M686 430 Q675.0 384.0 686 338" fill="none" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="675" y="382" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="end" data-max="83">回复分片</text>
 </g>
-<g id="edge-SO" data-from="role-S" data-to="role-O"><title>S → O · 回调子项 · 本机回调</title>
+<g id="edge-SO" data-from="role-S" data-to="role-O"><title>Blockstore → OSD · 回调子项 · 本机回调</title>
 <path d="M514 457 Q560.0 446.0 606 457" fill="none" stroke="#006c66" stroke-width="2.2" marker-end="url(#tip0)" />
 <text x="560.0" y="446" font-size="15.0" fill="#006c66" font-weight="700" text-anchor="middle" data-max="85">回调子项</text>
 </g>
 <text x="30" y="585" font-size="16.0" fill="#355673" font-weight="700" text-anchor="start" data-max="1060">虚线为控制信息，实线为数据路径或执行依赖。普通回包省略。下列为补充路径，协议与条件见架构页同名条目。</text>
-<text x="30" y="620" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">K → O    配置变更</text>
-<text x="392" y="620" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">F → C    同步文件</text>
-<text x="754" y="620" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">C → N    发送分片</text>
-<text x="30" y="654" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">N → O    分派请求</text>
-<text x="392" y="654" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">I → B    映射设备</text>
-<text x="754" y="654" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">O → K    申请租约</text>
+<text x="30" y="620" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">etcd 契约 → OSD    配置变更</text>
+<text x="392" y="620" font-size="16.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">NFS 代理 → Cluster Client    同步文件</text>
+<text x="754" y="620" font-size="15.3" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">Cluster Client → Messenger    发送分片</text>
+<text x="30" y="654" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">Messenger → OSD    分派请求</text>
+<text x="392" y="654" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">CSI → 块设备前端    映射设备</text>
+<text x="754" y="654" font-size="17.0" fill="#102d48" font-weight="400" text-anchor="start" data-max="345">OSD → etcd 契约    申请租约</text>
 </svg>

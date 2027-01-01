@@ -2,13 +2,13 @@
 
 [上一篇](04-transport.md) · [目录](README.md) · [下一篇](06-write.md)
 
-[交接依据](architecture.md#arrows)　/　[O OSD 详图](images/role-O.svg)　/　[O1 主请求](architecture.md#layer-o1)　｜　相关角色　[Cluster Client](architecture.md#role-c)
+[交接依据](architecture.md#arrows)　/　[OSD 详图](images/role-O.svg)　/　[主请求](architecture.md#layer-o1)　｜　相关角色　[Cluster Client](architecture.md#role-c)
 
 [![Vitastor 系统定位 · OSD](images/loc-05.svg)](images/loc-05.svg)
 
 再读 [124,136) 时，客户端分别组装两段结果。若一个子镜像只覆盖其中一部分，返回零、沿父镜像找数据和读取当前镜像是三种不同结果。先检查当前请求实际带来的链信息。
 
-[![O1 主请求 · 该 PG 是否仍处于活动状态](images/05.svg)](images/05.svg)
+[![主请求 · 该 PG 是否仍处于活动状态](images/05.svg)](images/05.svg)
 
 只讨论已找到 PG 的链读。先按当前拓扑修正错误码，再判断是否还应该复查副本。否则一次成员变化很容易被误判为数据损坏。
 
@@ -109,7 +109,7 @@ if (pg && (op_data->errcode == -EIO || op_data->errcode == -EDOM))
 
 **换一个条件推演**　先令链读出错为 EIO，再让 PG 在回调前失活。前一个判断会把错误改为 EPIPE，后面的损坏复查与释放重读分支便不会按原来的 EIO 进入。
 
-对照[先取覆盖范围再读数据](../../src/osd/osd_primary_chain.cpp#L56)，再回到[O1 主请求](architecture.md#layer-o1)。
+对照[先取覆盖范围再读数据](../../src/osd/osd_primary_chain.cpp#L56)，再回到[主请求](architecture.md#layer-o1)。
 
 ## 回到调用现场
 
